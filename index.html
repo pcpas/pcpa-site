@@ -1,0 +1,608 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<title>Zhengqi Zhang</title>
+<meta name="author" content="Zhengqi Zhang">
+<meta name="description" content="Zhengqi Zhang's personal website">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Zhengqi Zhang">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pcpas.github.io/pcpa-site/">
+<link rel="canonical" href="https://pcpas.github.io/pcpa-site/">
+<meta property="og:image" content="https://pcpas.github.io/pcpa-site/assets/avatar.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="/pcpa-site/assets/icon.svg">
+<link rel="apple-touch-icon" href="/pcpa-site/assets/favicon/apple-touch-icon.png">
+<style>
+/* ==========================================================================
+   Academic homepage — 极简学术风
+   配色：正文 #000，次要 #555，链接 #1772d0，悬停 #f09228，高亮 #ffffd0
+   ========================================================================== */
+:root {
+  --bg: #ffffff;
+  --text: #000000;
+  --text-muted: #555555;
+  --border: #e4e4e0;
+  --accent: #1772d0;
+  --accent-hover: #f09228;
+  --highlight-bg: #ffffd0;
+  --font-sans: 'Lato', -apple-system, BlinkMacSystemFont, "PingFang SC",
+               "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover, a:focus { color: var(--accent-hover); }
+
+/* ---------- 页面容器 ---------- */
+.page {
+  width: 100%;
+  max-width: 816px;
+  margin: 0 auto;
+  padding: 28px 8px 48px;
+}
+
+/* ---------- 头部：简介 + 头像（63% / 37% 分栏） ---------- */
+.bio {
+  display: flex;
+  align-items: center;
+}
+.bio-text {
+  width: 63%;
+  padding: 2.5%;
+}
+.bio-photo {
+  width: 37%;
+  padding: 2.5%;
+}
+.bio-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.name {
+  padding-top: 20px;
+  margin: 0;
+  font-weight: 400;
+  font-size: 32px;
+  text-align: center;
+}
+/* bio 由 Markdown 渲染，重置首尾段落间距与列表样式 */
+.bio-body > *:first-child { margin-top: 14px; }
+.bio-body > *:last-child { margin-bottom: 0; }
+.bio-body p { margin: 14px 0 0; }
+.bio-links {
+  text-align: center;
+  color: var(--text-muted);
+  margin: 14px 0 0;
+}
+.bio-links a { white-space: nowrap; }
+
+/* ---------- 区块 ---------- */
+.section { padding: 16px; }
+.section > h2 {
+  margin: 0;
+  font-weight: 400;
+  font-size: 22px;
+}
+.section > * + * { margin-top: 10px; }
+.section p { margin: 0; }
+.section ul { margin: 0; }
+
+/* ---------- Education / Experience / Awards / Services ---------- */
+.rows { margin: 0; padding: 0; list-style: none; }
+.rows li { display: flex; align-items: center; gap: 14px; padding: 5px 0; }
+/* 左侧图标列 + 右侧「标题（左）+ 日期（右）」两行块 */
+.logo-slot { flex: 0 0 36px; }
+.logo-slot img {
+  display: block; width: 36px; height: 36px;
+  object-fit: contain;
+}
+.logo-slot .placeholder {
+  display: block; width: 36px; height: 36px;
+  box-sizing: border-box;
+  border: 1px dashed var(--border); border-radius: 6px;
+}
+.entry { flex: 1; min-width: 0; }
+.entry-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.entry-title { font-weight: 600; }
+.entry-title a { color: inherit; }
+.entry-title a:hover { color: var(--accent); }
+.entry-role { color: var(--text-muted); font-weight: 400; }
+.entry-date {
+  margin-left: auto;
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.entry-sub { margin-top: 2px; color: var(--text-muted); }
+/* 奖项 / 服务：条目名不加重 */
+.rows--plain .entry-title { font-weight: 400; }
+
+/* ---------- Publications ---------- */
+.papers { display: flex; flex-direction: column; gap: 10px; }
+.paper {
+  display: grid;
+  grid-template-columns: 192px minmax(0, 1fr);
+  align-items: center;
+}
+.paper.highlighted { background-color: var(--highlight-bg); }
+/* 没有缩略图的条目占满整行，避免被挤进窄列 */
+.paper.no-media { grid-template-columns: minmax(0, 1fr); }
+.paper-media { padding: 16px; }
+.paper-info { padding: 8px; }
+.paper-media img {
+  width: 160px; height: 160px; object-fit: cover;
+  display: block; border-radius: 4px;
+}
+.papertitle { font-size: inherit; font-weight: 700; }
+.paper-authors { text-wrap: balance; }
+.paper-venue { color: var(--text-muted); }
+.paper-links { color: var(--text-muted); }
+.paper-desc { margin: 14px 0 0; }
+
+/* 待填写占位 */
+.todo {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px dashed var(--border);
+  border-radius: 3px;
+  color: var(--text-muted);
+}
+
+/* ---------- 页脚 ---------- */
+.site-footer {
+  margin-top: 34px;
+  padding: 14px 16px 0;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+  .page { padding: 20px 0 32px; }
+  .bio { flex-direction: column-reverse; }
+  .bio-text { width: 100%; padding: 8px 16px; }
+  .bio-photo { width: 100%; padding: 20px 16px 0; text-align: center; }
+  .bio-photo img { width: 148px; margin: 0 auto; }
+  .name { padding-top: 8px; font-size: 28px; }
+  .section { padding: 14px 16px; }
+  .entry-head { align-items: baseline; gap: 10px; }
+  .entry-date { margin-left: auto; white-space: nowrap; font-size: 13px; }
+  .rows li { align-items: flex-start; gap: 10px; }
+  .logo-slot { flex-basis: 30px; margin-top: 2px; }
+  .logo-slot img, .logo-slot .placeholder { width: 30px; height: 30px; }
+  .entry-sub { font-size: 13px; }
+  /* 移动端论文卡片改为纵向堆叠：缩略图在上，文字占满整行 */
+  .paper { grid-template-columns: minmax(0, 1fr); }
+  .paper-media { padding: 12px 12px 0; }
+  .paper-media img { width: 100%; max-width: 220px; height: auto; }
+  .paper-info { padding: 8px 12px 12px; }
+}
+</style>
+</head>
+
+<body>
+<main class="page">
+
+  <header class="bio">
+    <div class="bio-text">
+      <h1 class="name">Zhengqi Zhang</h1>
+      
+      <div class="bio-body"><p>I am a master’s student at <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a>, advised by <a href="https://mmlab-sigs.github.io/groups/zwang/">Prof. Zhi Wang</a>. Before that, I completed my undergraduate studies at <a href="https://www.buaa.edu.cn/">Beihang University</a>, where I was fortunate to intern under the guidance of <a href="https://gao-yang.cc/">Prof. Yang Gao</a> and <a href="https://yuqian1023.github.io/">Prof. Qian Yu</a>.</p>
+<p>My research lies at the intersection of 3D vision and generative modeling—spanning reconstruction, generation, and editing—driven by a simple ambition: to build richer virtual worlds, expand imagination, and bring people lasting joy.</p>
+</div>
+      
+      
+      <p class="bio-links">
+        <a href="mailto:zqzhang03@qq.com">Email</a> &nbsp;/&nbsp; <a href="https://github.com/pcpas">GitHub</a> &nbsp;/&nbsp; <a href="/pcpa-site/blog/">Blog</a>
+      </p>
+      
+    </div>
+    <div class="bio-photo">
+      <img src="/pcpa-site/assets/homepage-avatar.webp" alt="Zhengqi Zhang" width="405" height="405">
+    </div>
+  </header>
+
+  
+  <section class="section">
+    <h2>Education</h2>
+    <ul class="rows">
+      
+      <li>
+        <span class="logo-slot"><img src="/pcpa-site/assets/logos/buaa.png" alt="" loading="lazy"></span>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title"><a href="https://www.buaa.edu.cn/">Beihang University</a></span>
+            <span class="entry-date">Sep. 2021 – June 2025</span>
+          </div>
+          <div class="entry-sub">B.E. in Software Engineering</div>
+        </div>
+      </li>
+      
+      <li>
+        <span class="logo-slot"><img src="/pcpa-site/assets/logos/tsinghua.png" alt="" loading="lazy"></span>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title"><a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a></span>
+            <span class="entry-date">Sep. 2025 – June 2028 (Expected)</span>
+          </div>
+          <div class="entry-sub">M.S. in Computer Science and Technology</div>
+        </div>
+      </li>
+      
+    </ul>
+  </section>
+  
+
+  
+  <section class="section">
+    <h2>Experience</h2>
+    <ul class="rows">
+      
+      <li>
+        <span class="logo-slot"><img src="/pcpa-site/assets/logos/damo.png" alt="" loading="lazy"></span>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Alibaba DAMO Academy <span class="entry-role">· Research Intern</span></span>
+            <span class="entry-date">May 2026 – Present</span>
+          </div>
+          <div class="entry-sub">3D Vision fundamental research and productization</div>
+        </div>
+      </li>
+      
+      <li>
+        <span class="logo-slot"><img src="/pcpa-site/assets/logos/huawei.png" alt="" loading="lazy"></span>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Huawei 2012 Laboratories <span class="entry-role">· Research Intern</span></span>
+            <span class="entry-date">Jul. 2024 – Nov. 2024</span>
+          </div>
+          <div class="entry-sub">Operating system performance optimization and design on HarmonyOS</div>
+        </div>
+      </li>
+      
+    </ul>
+  </section>
+  
+
+  <section class="section" id="publications">
+    <h2>Publications</h2>
+    
+    <div class="papers">
+      
+      <article class="paper">
+        
+        <div class="paper-media">
+          <img src="/pcpa-site/assets/academic/paper-tsir.jpg" alt="TSIR: Ray-Traced Triangle Splats for Inverse Rendering" loading="lazy">
+        </div>
+        
+        <div class="paper-info">
+          
+          <span class="papertitle">TSIR: Ray-Traced Triangle Splats for Inverse Rendering</span>
+          
+          
+          <div class="paper-authors"><a href="https://wentaoyang19.github.io/">Wentao Yang</a>, Chentao Shen, <strong>Zhengqi Zhang</strong>, <a href="https://berlin0610.github.io/bolin-homepage/">Bolin Chen</a>, <a href="https://scholar.google.com/citations?user=h__Q0GwAAAAJ&amp;hl=en">Yan Ye</a>, <a href="https://en.westlake.edu.cn/faculty/xiangru-huang.html">Xiangru Huang</a></div>
+          
+          
+          <div class="paper-venue"><em>Under Review</em></div>
+          
+          
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2611.27030">arXiv</a>
+          </div>
+          
+          
+          <p class="paper-desc">A two-stage inverse rendering method that reconstructs relightable triangle splats and traces them directly with Monte Carlo integration.</p>
+          
+        </div>
+      </article>
+      
+      <article class="paper">
+        
+        <div class="paper-media">
+          <img src="/pcpa-site/assets/academic/paper-geoblock.jpg" alt="GeoBlock-GS: A Scene Geometry Scaffold for Blockwise Gaussian Splatting in Multi-Room Indoor Scenes" loading="lazy">
+        </div>
+        
+        <div class="paper-info">
+          
+          <span class="papertitle">GeoBlock-GS: A Scene Geometry Scaffold for Blockwise Gaussian Splatting in Multi-Room Indoor Scenes</span>
+          
+          
+          <div class="paper-authors"><strong>Zhengqi Zhang</strong>, Junchen Ge, Siqi Chen, Junchao Lin, Hanglei Jin, <a href="https://yu2hi13.github.io/">Yuzhi Huang</a>, <a href="https://www.jiangjingyan.com/">Jingyan Jiang</a>, <a href="https://mmlab-sigs.github.io/groups/zwang/">Zhi Wang</a></div>
+          
+          
+          <div class="paper-venue"><em>Under Review</em></div>
+          
+          
+          
+          <p class="paper-desc">A scene geometry scaffold that anchors independently optimized blocks, so blockwise 3D Gaussian Splatting scales to multi-room indoor scenes.</p>
+          
+        </div>
+      </article>
+      
+      <article class="paper">
+        
+        <div class="paper-media">
+          <img src="/pcpa-site/assets/academic/paper-eihmr.jpg" alt="EIHMR: Collaborative Human-Camera Estimation for Global Human Mesh Recovery" loading="lazy">
+        </div>
+        
+        <div class="paper-info">
+          
+          <span class="papertitle">EIHMR: Collaborative Human-Camera Estimation for Global Human Mesh Recovery</span>
+          
+          
+          <div class="paper-authors">Junchen Ge<sup>*</sup>, <strong>Zhengqi Zhang</strong><sup>*</sup>, Hanglei Jin, <a href="https://shuzhaoxie.github.io/">Shuzhao Xie</a>, <a href="https://yu2hi13.github.io/">Yuzhi Huang</a>, Jingwei Xu, <a href="https://www.jiangjingyan.com/">Jingyan Jiang</a><sup>†</sup>, <a href="https://mmlab-sigs.github.io/groups/zwang/">Zhi Wang</a><sup>†</sup></div>
+          
+          
+          <div class="paper-venue"><em>NeurIPS, 2026 (Poster)</em></div>
+          
+          
+          <div class="paper-links">
+            <a href="https://openreview.net/pdf/804d072fb6487b62e491e88506cfd3abc65afe30.pdf">PDF</a> / <a href="https://github.com/GJGJGJC2002/EIHMR">Code</a>
+          </div>
+          
+          
+          <p class="paper-desc">Jointly refines scene-aware human motion and motion-aware camera estimation, removing the error accumulation of the two-stage SLAM + HMR pipeline.</p>
+          
+        </div>
+      </article>
+      
+      <article class="paper">
+        
+        <div class="paper-media">
+          <img src="/pcpa-site/assets/academic/paper-dragscene.jpg" alt="DragScene: Interactive 3D Scene Editing with Single-view Drag Instructions" loading="lazy">
+        </div>
+        
+        <div class="paper-info">
+          
+          <span class="papertitle">DragScene: Interactive 3D Scene Editing with Single-view Drag Instructions</span>
+          
+          
+          <div class="paper-authors"><a href="https://chenghaogu.github.io/">Chenghao Gu</a>, Zhenzhe Li, <strong>Zhengqi Zhang</strong>, <a href="https://bbaaii.github.io/">Yunpeng Bai</a>, <a href="https://shuzhaoxie.github.io/">Shuzhao Xie</a>, <a href="https://mmlab-sigs.github.io/groups/zwang/">Zhi Wang</a></div>
+          
+          
+          <div class="paper-venue"><em>Under Review</em></div>
+          
+          
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2412.13552">arXiv</a>
+          </div>
+          
+          
+          <p class="paper-desc">Propagates a single-view drag edit across views via point-based 3D clues, enabling intuitive, localized editing of diverse 3D representations.</p>
+          
+        </div>
+      </article>
+      
+    </div>
+    
+  </section>
+
+  
+  <section class="section">
+    <h2>Projects</h2>
+    <div class="papers">
+      
+      <article class="paper">
+        
+        <div class="paper-media">
+          <img src="/pcpa-site/assets/projects/paper-sysc.jpg" alt="SysC Compiler" loading="lazy">
+        </div>
+        
+        <div class="paper-info">
+          
+          <span class="papertitle">SysC Compiler</span>
+          
+          
+          <div class="paper-venue"><em>2023</em></div>
+          
+          
+          <p class="paper-desc">A compiler for SysC, a simplified C dialect, written from scratch in Java (8k+ lines). Its performance approaches gcc 11 -O1 on a complex benchmark, placing it in the top 3% overall.</p>
+          
+          
+          <div class="paper-links">
+            <a href="https://github.com/pcpas/SysC_Compiler">GitHub</a>
+          </div>
+          
+        </div>
+      </article>
+      
+      <article class="paper">
+        
+        <div class="paper-media">
+          <img src="/pcpa-site/assets/projects/paper-literature.jpg" alt="Literature Search Platform" loading="lazy">
+        </div>
+        
+        <div class="paper-info">
+          
+          <span class="papertitle">Literature Search Platform</span>
+          
+          
+          <div class="paper-venue"><em>2023</em></div>
+          
+          
+          <p class="paper-desc">Built the Spring Boot + Elasticsearch retrieval backend for a microservice literature search platform (Kubernetes, Nginx). It ingests and cleans ~1 TB of data, supports millisecond-level search over 10M+ records, and synchronizes updates between MySQL and Elasticsearch.</p>
+          
+          
+          <div class="paper-links">
+            <a href="https://github.com/Yiyan2023">GitHub (private)</a>
+          </div>
+          
+        </div>
+      </article>
+      
+      <article class="paper">
+        
+        <div class="paper-media">
+          <img src="/pcpa-site/assets/projects/paper-tinyrenderer.jpg" alt="TinyRenderer++" loading="lazy">
+        </div>
+        
+        <div class="paper-info">
+          
+          <span class="papertitle">TinyRenderer++</span>
+          
+          
+          <div class="paper-venue"><em>2023</em></div>
+          
+          
+          <p class="paper-desc">A lightweight renderer implemented from scratch, supporting rasterization, ray tracing, and hybrid rendering.</p>
+          
+          
+          <div class="paper-links">
+            <a href="https://github.com/pcpas/tinyrenderer">GitHub</a>
+          </div>
+          
+        </div>
+      </article>
+      
+    </div>
+  </section>
+  
+
+  
+  <section class="section">
+    <h2>Selected Awards</h2>
+    <ul class="rows rows--plain">
+      
+      <li>
+        <span class="logo-slot"></span>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Beijing Outstanding Graduate</span>
+            <span class="entry-date">May 2025</span>
+          </div>
+        </div>
+      </li>
+      
+      <li>
+        <span class="logo-slot"></span>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Grand Prize, Segway-Ninebot Scholarship (10 undergraduates university-wide)</span>
+            <span class="entry-date">Mar. 2025</span>
+          </div>
+        </div>
+      </li>
+      
+      <li>
+        <span class="logo-slot"></span>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">National Scholarship (top 2%)</span>
+            <span class="entry-date">Dec. 2024</span>
+          </div>
+        </div>
+      </li>
+      
+      <li>
+        <span class="logo-slot"></span>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Gold Award, “Challenge Cup” National College Students’ Series</span>
+            <span class="entry-date">Jun. 2024</span>
+          </div>
+        </div>
+      </li>
+      
+    </ul>
+  </section>
+  
+
+  
+  <section class="section">
+    <h2>Services</h2>
+    <ul class="rows rows--plain">
+      
+      <li>
+        <span class="logo-slot"></span>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Teaching Assistant, Discrete Mathematics</span>
+            <span class="entry-date">Fall 2023, Fall 2024</span>
+          </div>
+        </div>
+      </li>
+      
+      <li>
+        <span class="logo-slot"></span>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Presidium Member, Student Union, Fengru College of Beihang University</span>
+            <span class="entry-date">2021</span>
+          </div>
+        </div>
+      </li>
+      
+    </ul>
+  </section>
+  
+
+  
+  <section class="section">
+    <h2>Beyond Research</h2>
+    <ul class="rows">
+      
+      <li>
+        <span class="logo-slot"></span>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Gaming</span>
+          </div>
+          <div class="entry-sub">I've loved video games since I was a kid. My all-time favorites are <em>The Elder Scrolls V: Skyrim</em> and <em>Overwatch</em>.</div>
+        </div>
+      </li>
+      
+      <li>
+        <span class="logo-slot"></span>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Arts &amp; Writing</span>
+          </div>
+          <div class="entry-sub">I enjoy books, animation, films, TV series, and music, and I like writing reviews and personal reflections on them. I'm a huge fan of the animated series South Park.</div>
+        </div>
+      </li>
+      
+      <li>
+        <span class="logo-slot"></span>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Travel</span>
+          </div>
+          <div class="entry-sub">I love traveling and have been fortunate to visit many places. Someday, I hope to explore Hokkaido in winter with my future partner.</div>
+        </div>
+      </li>
+      
+    </ul>
+  </section>
+  
+
+  <footer class="site-footer">
+    <span>© 2026 Zhengqi Zhang, Template inspired by Jon Barron</span>
+    <span>Last updated 2026-12</span>
+  </footer>
+
+</main>
+
+</body></html>

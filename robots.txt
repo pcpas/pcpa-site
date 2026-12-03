@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pcpas.github.io/pcpa-site/sitemap.xml

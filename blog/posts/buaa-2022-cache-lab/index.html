@@ -1,0 +1,1388 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.42.1" theme-name="Stellar" theme-version="1.42.1">
+  <link rel="canonical" href="https://pcpas.github.io/pcpa-site/blog/posts/buaa-2022-cache-lab/">
+  
+  <meta name="generator" content="Hexo 7.3.0">
+  <meta http-equiv="x-dns-prefetch-control" content="on">
+  <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin=""><link rel="preconnect" href="https://unpkg.com" crossorigin=""><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin=""><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin=""><link rel="preconnect" href="https://cdn.bootcdn.net" crossorigin="">
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
+  <meta name="theme-color" content="#f9fafb">
+  <title>BUAA2022-CacheLab - pcpa's world</title>
+
+  <meta name="description" content="BUAA计组Lab5-cache的课下实验部分优化">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BUAA2022-CacheLab">
+<meta property="og:url" content="https://pcpas.github.io/pcpa-site/blog/posts/buaa-2022-cache-lab/">
+<meta property="og:site_name" content="pcpa's world">
+<meta property="og:description" content="BUAA计组Lab5-cache的课下实验部分优化">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://pcpas.github.io/pcpa-site/assets/avatar.png">
+<meta property="article:published_time" content="2022-11-16T10:11:24.000Z">
+<meta property="article:modified_time" content="2026-12-03T06:20:17.638Z">
+<meta property="article:author" content="pcpa">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://pcpas.github.io/pcpa-site/assets/avatar.png"><meta name="twitter:title" content="BUAA2022-CacheLab">
+  
+  
+  
+
+  <!-- feed -->
+  
+
+  <link rel="preload" href="/pcpa-site/css/main.css?v=1.42.1" as="style">
+  <link rel="stylesheet" href="/pcpa-site/css/main.css?v=1.42.1">
+
+
+  
+
+  
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"pcpa","sameAs":[],"image":"https://pcpas.github.io/pcpa-site/assets/avatar.png"},"dateCreated":"2022-11-16T18:11:24+08:00","dateModified":"2026-12-03T14:20:17+08:00","datePublished":"2022-11-16T18:11:24+08:00","description":"BUAA计组Lab5-cache的课下实验部分优化","headline":"BUAA2022-CacheLab","mainEntityOfPage":{"@type":"WebPage","@id":"https://pcpas.github.io/pcpa-site/blog/posts/buaa-2022-cache-lab/"},"publisher":{"@type":"Organization","name":"pcpa","sameAs":[],"image":"https://pcpas.github.io/pcpa-site/assets/avatar.png","logo":{"@type":"ImageObject","url":"https://pcpas.github.io/pcpa-site/assets/avatar.png"}},"url":"https://pcpas.github.io/pcpa-site/blog/posts/buaa-2022-cache-lab/","thumbnailUrl":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg","image":["https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"]}</script>
+  <link rel="icon" type="image/svg+xml" href="/pcpa-site/assets/icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/pcpa-site/assets/favicon/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/pcpa-site/assets/favicon/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/pcpa-site/assets/favicon/apple-touch-icon.png"><link rel="shortcut icon" href="/pcpa-site/assets/favicon/favicon.ico"><meta name="theme-color" content="#f8f8f8"><link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/lxgw-wenkai-screen-webfont/1.7.0/style.min.css" media="all">
+
+  <!-- icons.yml 驱动的 CSS 装饰图标 -->
+  
+  
+  <style>:root {
+  --icon-h3-left: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2024%2024%22%3E%3C!--%20Icon%20from%20Solar%20by%20480%20Design%20-%20https%3A%2F%2Fcreativecommons.org%2Flicenses%2Fby%2F4.0%2F%20--%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M17.75%2019a.75.75%200%200%201-1.32.488l-6-7a.75.75%200%200%201%200-.976l6-7A.75.75%200%200%201%2017.75%205z%22%20opacity%3D%22.5%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20fill-rule%3D%22evenodd%22%20d%3D%22M13.488%2019.57a.75.75%200%200%200%20.081-1.058L7.988%2012l5.581-6.512a.75.75%200%201%200-1.138-.976l-6%207a.75.75%200%200%200%200%20.976l6%207a.75.75%200%200%200%201.057.082%22%20clip-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E");
+  --icon-h3-right: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2024%2024%22%3E%3C!--%20Icon%20from%20Solar%20by%20480%20Design%20-%20https%3A%2F%2Fcreativecommons.org%2Flicenses%2Fby%2F4.0%2F%20--%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M6.25%2019a.75.75%200%200%200%201.32.488l6-7a.75.75%200%200%200%200-.976l-6-7A.75.75%200%200%200%206.25%205z%22%20opacity%3D%22.5%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20fill-rule%3D%22evenodd%22%20d%3D%22M10.512%2019.57a.75.75%200%200%201-.081-1.058L16.012%2012l-5.581-6.512a.75.75%200%201%201%201.139-.976l6%207a.75.75%200%200%201%200%20.976l-6%207a.75.75%200%200%201-1.058.082%22%20clip-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E");
+  --icon-quote-left: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2024%2024%22%3E%3C!--%20Icon%20from%20BoxIcons%20Solid%20by%20Atisa%20-%20https%3A%2F%2Fcreativecommons.org%2Flicenses%2Fby%2F4.0%2F%20--%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M3.691%206.292C5.094%204.771%207.217%204%2010%204h1v2.819l-.804.161c-1.37.274-2.323.813-2.833%201.604A2.9%202.9%200%200%200%206.925%2010H10a1%201%200%200%201%201%201v7c0%201.103-.897%202-2%202H3a1%201%200%200%201-1-1v-5l.003-2.919c-.009-.111-.199-2.741%201.688-4.789M20%2020h-6a1%201%200%200%201-1-1v-5l.003-2.919c-.009-.111-.199-2.741%201.688-4.789C16.094%204.771%2018.217%204%2021%204h1v2.819l-.804.161c-1.37.274-2.323.813-2.833%201.604A2.9%202.9%200%200%200%2017.925%2010H21a1%201%200%200%201%201%201v7c0%201.103-.897%202-2%202%22%2F%3E%3C%2Fsvg%3E");
+  --icon-quote-right: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2024%2024%22%3E%3C!--%20Icon%20from%20BoxIcons%20Solid%20by%20Atisa%20-%20https%3A%2F%2Fcreativecommons.org%2Flicenses%2Fby%2F4.0%2F%20--%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M20.309%2017.708C22.196%2015.66%2022.006%2013.03%2022%2013V5a1%201%200%200%200-1-1h-6c-1.103%200-2%20.897-2%202v7a1%201%200%200%200%201%201h3.078a2.9%202.9%200%200%201-.429%201.396c-.508.801-1.465%201.348-2.846%201.624l-.803.16V20h1c2.783%200%204.906-.771%206.309-2.292m-11.007%200C11.19%2015.66%2010.999%2013.03%2010.993%2013V5a1%201%200%200%200-1-1h-6c-1.103%200-2%20.897-2%202v7a1%201%200%200%200%201%201h3.078a2.9%202.9%200%200%201-.429%201.396c-.508.801-1.465%201.348-2.846%201.624l-.803.16V20h1c2.783%200%204.906-.771%206.309-2.292%22%2F%3E%3C%2Fsvg%3E");
+}</style>
+  
+</head>
+<body><div id="l_cover"></div><div class="l_body content" id="start" layout="post" type="tech"><aside class="l_left leftbar-card"><div class="sidebg"></div><div class="leftbar-container">
+
+
+
+<header class="header"><div class="logo-wrap"><div class="icon"><img no-lazy="" class="icon" src="/pcpa-site/assets/blog-avatar.webp" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></div><a class="title" href="/pcpa-site/blog/"><div class="main">Pcpa’s Blog</div><div class="sub normal cap">Welcome</div><div class="sub hover cap" style="opacity:0"> 欢迎</div></a></div></header>
+
+
+<div class="search-wrapper" id="search-wrapper"><form class="search-form"><a class="search-button" onclick="document.getElementById(&quot;search-input&quot;).focus();"><svg t="1705074644177" viewBox="0 0 1025 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1560" width="200" height="200"><path d="M1008.839137 935.96571L792.364903 719.491476a56.783488 56.783488 0 0 0-80.152866 0 358.53545 358.53545 0 1 1 100.857314-335.166073 362.840335 362.840335 0 0 1-3.689902 170.145468 51.248635 51.248635 0 1 0 99.217358 26.444296 462.057693 462.057693 0 1 0-158.255785 242.303546l185.930047 185.725053a51.248635 51.248635 0 0 0 72.568068 0 51.248635 51.248635 0 0 0 0-72.978056z" p-id="1561"></path><path d="M616.479587 615.969233a50.428657 50.428657 0 0 0-61.498362-5.534852 174.655348 174.655348 0 0 1-177.525271 3.484907 49.403684 49.403684 0 0 0-58.833433 6.76482l-3.074918 2.869923a49.403684 49.403684 0 0 0 8.609771 78.10292 277.767601 277.767601 0 0 0 286.992355-5.739847 49.403684 49.403684 0 0 0 8.404776-76.667958z" p-id="1562"></path></svg></a><input type="text" class="search-input" id="search-input" placeholder="Search"></form><div id="search-result"></div><div class="search-no-result">No Results!</div></div>
+
+<div class="widgets">
+<svg class="grad-def" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="leftbar-active-icon-grad" x1="75%" y1="6.7%" x2="6.7%" y2="125%"><stop offset="20%" style="stop-color:var(--item-theme-light)"></stop><stop offset="60%" style="stop-color:var(--item-theme)"></stop></linearGradient></defs></svg>
+<div class="nav-area">
+
+<nav class="menu dis-select"><a class="nav-item active themed" style="--item-grad:url(#menu-grad-post);--item-theme:#FA6400" title="Blog" href="/pcpa-site/blog/"><span>Blog</span><span class="active-dot"></span>
+<svg class="grad-def" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="menu-grad-post" x1="75%" y1="6.7%" x2="6.7%" y2="125%"><stop offset="20%" style="stop-color:var(--item-theme-light)"></stop><stop offset="60%" style="stop-color:var(--item-theme)"></stop></linearGradient></defs></svg>
+</a><a class="nav-item themed" style="--item-grad:url(#menu-grad-topic);--item-theme:#52C41A" title="Series" href="/pcpa-site/blog/series/"><span>Series</span>
+<svg class="grad-def" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="menu-grad-topic" x1="75%" y1="6.7%" x2="6.7%" y2="125%"><stop offset="20%" style="stop-color:var(--item-theme-light)"></stop><stop offset="60%" style="stop-color:var(--item-theme)"></stop></linearGradient></defs></svg>
+</a><a class="nav-item themed" style="--item-grad:url(#menu-grad-archive);--item-theme:#F44336" title="Archive" href="/pcpa-site/blog/archive/"><span>Archive</span>
+<svg class="grad-def" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="menu-grad-archive" x1="75%" y1="6.7%" x2="6.7%" y2="125%"><stop offset="20%" style="stop-color:var(--item-theme-light)"></stop><stop offset="60%" style="stop-color:var(--item-theme)"></stop></linearGradient></defs></svg>
+</a></nav>
+<div class="nav-secondary"><a class="nav-secondary-link" href="/pcpa-site/">Personal Site</a></div></div>
+<widget class="widget-wrapper linklist"><div class="widget-header dis-select"><span class="name">从这里开始</span></div><div class="widget-body fs14">
+<div class="linklist left" style="grid-template-columns:repeat(1,1fr);">
+<a class="link" title="ARM NEON 性能优化实战" href="/pcpa-site/blog/posts/arm-neon-performance-optimization/"><div class="flex"><span>ARM NEON 性能优化实战</span></div></a>
+
+<a class="link" title="3DGS学习笔记" href="/pcpa-site/blog/posts/3dgs-notes/"><div class="flex"><span>3DGS学习笔记</span></div></a>
+
+<a class="link" title="OS_挑战性任务-实现TLB快重填" href="/pcpa-site/blog/posts/os-lab-fast-tlb-refill/"><div class="flex"><span>OS_挑战性任务-实现TLB快重填</span></div></a>
+
+<a class="link" title="一直以来我都在假装不寂寞" href="/pcpa-site/blog/posts/pretending-not-to-be-lonely/"><div class="flex"><span>一直以来我都在假装不寂寞</span></div></a>
+
+<a class="link" title="Fly Me To The MOON" href="/pcpa-site/blog/posts/fly-me-to-the-moon/"><div class="flex"><span>Fly Me To The MOON</span></div></a>
+</div>
+</div></widget>
+</div>
+
+</div></aside><div class="l_main" id="main">
+
+
+
+
+
+
+<div class="article-banner-wrap slide-up"><div class="article banner top">
+  <div class="content">
+    
+    <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/pcpa-site/">Home</a>
+<span class="sep"></span><a class="cap breadcrumb" href="/pcpa-site/blog/">Blog</a><span class="sep"></span><a class="cap breadcrumb" href="/pcpa-site/blog/archive/?category=%E6%8A%80%E6%9C%AF">技术</a><span class="sep"></span><a class="cap breadcrumb" href="/pcpa-site/blog/archive/?category=%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86">计算机组成原理</a>
+</div></div><div class="meta-row">
+<div class="flex-row" id="post-meta"><span class="text created">Posted on: <time datetime="2022-11-16T10:11:24.000Z">2022-11-16</time></span><span class="sep updated"></span><span class="text updated">Updated on: <time datetime="2026-12-03T06:20:17.638Z">2026-12-03</time></span></div>
+</div></div>
+    
+    <div class="bottom only-title">
+      
+      <div class="text-area">
+        <h1 class="text title"><span>BUAA2022-CacheLab</span></h1>
+        
+      </div>
+    </div>
+    
+  </div>
+  </div></div>
+<article class="md-text content slide-up"><h1 id="cachelab附excellent优化思路"><a class="markdownIt-Anchor" href="#cachelab附excellent优化思路"></a> CacheLab（附Excellent优化思路）</h1>
+<h2 id="前言"><a class="markdownIt-Anchor" href="#前言"></a> 前言</h2>
+<p>因为这部分我感觉我学起来确实困难想不清楚，遂决定做个笔记整理一下。写着写着想到“干脆就发个博客和同学们交流一下吧”，因此这篇博客就产生了！没有放出所有的源代码，仅仅是提供一些思路上的梳理和帮助😀！</p>
+<p>作者才疏学浅，若内容有误，还请多多批评指正！</p>
+<h2 id="基础概念"><a class="markdownIt-Anchor" href="#基础概念"></a> 基础概念</h2>
+<h3 id="主存"><a class="markdownIt-Anchor" href="#主存"></a> 主存</h3>
+<p>考虑主存地址为n位的计算机系统，主存大小即2<sup>n</sup>字节。</p>
+<p>以B = 2<sup>b</sup>作为一个块的大小来和cache进行数据传输。</p>
+<p>此时任一地址可以表示为：</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>Block Number（n-b位）</th>
+<th>Offset（b位）</th>
+</tr>
+</thead>
+</table></div>
+<p>举个例子，若主存（64位）中存放了两个int类型（4字节）的变量a,b，那么：</p>
+<p><code>a：0x0000000000000000 -&gt; 0x0000000000000003</code></p>
+<p><code>b：0x0000000000000004 -&gt; 0x0000000000000007</code></p>
+<p>这里为了方便，我们把a，b十六进制的最后一位展开为二进制，其余位均为0，暂时忽略。</p>
+<p><code>a：0000 -&gt; 0011</code></p>
+<p><code>b：0100 -&gt; 0111</code></p>
+<p>不难想到，为了正确的储存和传输a，b，这里的块的大小应该为4个字节（b=2），下同。</p>
+<blockquote>
+<p>值得注意的是b的大小是可以自己定的，因为取数就是地址+偏移，怎么都能取到！也可以让b=3把a，b放在一个块里传输，但是这样就避开了我想讲的东西了！</p>
+</blockquote>
+<p>此时，剩下的62位自然成为a，b的Block Number，a的Block Number为0，b的为1。</p>
+<h3 id="cache"><a class="markdownIt-Anchor" href="#cache"></a> Cache</h3>
+<p>这时，我们引入一个Cache结构，包含S=2<sup>s</sup>个高速缓存组（set），每个组包含E个高速缓存行（line）。</p>
+<p>特别地，这里我们考虑一个s=1，e=1的cache结构，包含2个组，每组一行。</p>
+<p>我们希望达到两个效果：</p>
+<p><strong>1.主存中同组的那些块仅能映射到Cache中对应组的那些行中</strong></p>
+<p><strong>2.相邻的块能被分到不同的组</strong></p>
+<p>因此，我们这样划分地址：</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>Tag（n-s-b位）</th>
+<th>Set（s位）</th>
+<th>Offset（b位）</th>
+</tr>
+</thead>
+</table></div>
+<p>引入int变量<code>c：0x0000000000000008 -&gt; 0x000000000000000b</code></p>
+<p>最后四位：<code>1000 -&gt; 1011</code></p>
+<p>我们利用a，b，c来观察这种划分有什么好处：</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>name</th>
+<th>Tag（61位）</th>
+<th>Set（1位）</th>
+<th>Offset（2位）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a</td>
+<td>000…00</td>
+<td>0</td>
+<td>00 -&gt; 11</td>
+</tr>
+<tr>
+<td>b</td>
+<td>000…00</td>
+<td>1</td>
+<td>00 -&gt; 11</td>
+</tr>
+<tr>
+<td>c</td>
+<td>000…01</td>
+<td>0</td>
+<td>00 -&gt; 11</td>
+</tr>
+</tbody>
+</table></div>
+<p>可以看到，相邻的a，b不在同一组，而a，c在同一组，利用Tag来区分同一组内的不同块。</p>
+<p>实际上，对于任意的一对（s，b）的地址划分都具备这样的性质。这样划分非常巧妙，我们不用引入任何新的变量来储存信息，只需要单纯地根据地址就可以完成信息的分组和编号。</p>
+<p>而E代表cache内每一组能存放多少个block。主存中每两个block就有一个block属于第0组，这显然很多！属于同一组的block最多在cache中同时存在e个，否则就需要替换。</p>
+<h3 id="替换策略"><a class="markdownIt-Anchor" href="#替换策略"></a> 替换策略</h3>
+<p>策略有很多，这里实现一个简单但是有效的。</p>
+<p>LRU策略的实现：</p>
+<ul>
+<li>缓存的每一块都设置一个计数器，初始时均为0。</li>
+<li>访问命中时，所有块的计数值与命中块的计数值进行比较，如果某块计数值小于命中块的计数值， 则该块的计数值加 1；如果该块的计数值大于命中块的计数值，则数值不变；最后将命中块的计数器清为0。</li>
+<li>访问未命中，需要替换/装入时，则选择计数值最大的块被替换/装入，其计数器清为0，而其它的计数器则加1（除了初始装入之外，计数值是不会出现相等情况的，可以思考一下为什么）。</li>
+<li>（照抄的指导书）</li>
+</ul>
+<h2 id="part1-cache模拟器"><a class="markdownIt-Anchor" href="#part1-cache模拟器"></a> Part1-Cache模拟器</h2>
+<p>实现一个Cache模拟器</p>
+<p>这应该是一个较简单的部分，只要理解Cache的原理和构成就不难模拟。</p>
+<h3 id="结构"><a class="markdownIt-Anchor" href="#结构"></a> 结构</h3>
+<p>-S=2<sup>s</sup>个组</p>
+<p>​	-每个组包含e列</p>
+<p>​		-每一列能够储存valid,Tag和Block信息</p>
+<h3 id="方法"><a class="markdownIt-Anchor" href="#方法"></a> 方法</h3>
+<p>1.初始化</p>
+<p>2.根据传入地址解析出必要信息，存取block</p>
+<p>3.实现LRU替换策略</p>
+<h3 id="解析"><a class="markdownIt-Anchor" href="#解析"></a> 解析</h3>
+<p>此外，解析指令也非常重要，推荐使用<code>getopt</code>来解析命令行参数，使用<code>fscanf(reader, "%llx,%d", &amp;address, &amp;size)</code>来解析文件内指令！</p>
+<h2 id="part2-cache友好的矩阵转置"><a class="markdownIt-Anchor" href="#part2-cache友好的矩阵转置"></a> Part2-Cache友好的矩阵转置</h2>
+<h3 id="例子"><a class="markdownIt-Anchor" href="#例子"></a> 例子</h3>
+<blockquote>
+<p>给定Cache结构<code>s=5,E=1,b=5</code>，编写一个实现32x32矩阵转置的C语言程序，使得miss数尽可能小。</p>
+</blockquote>
+<h4 id="1首先理解矩阵在内存中怎么储存"><a class="markdownIt-Anchor" href="#1首先理解矩阵在内存中怎么储存"></a> 1.首先理解矩阵在内存中怎么储存</h4>
+<p>在b等于5的情况下，矩阵A[32][32]：</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>Set1</th>
+<th>Set2</th>
+<th>Set3</th>
+<th>Set4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block0</td>
+<td>Block1</td>
+<td>Block2</td>
+<td>Block3</td>
+</tr>
+<tr>
+<td>A[0][0]-A[0][7]</td>
+<td>A[0][8]-A[0][15]</td>
+<td>A[0][16]-A[0][23]</td>
+<td>A[0][24]-A[0][31]</td>
+</tr>
+</tbody>
+</table></div>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>Set4</th>
+<th>Set5</th>
+<th>Set6</th>
+<th>Set7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block4</td>
+<td>Block5</td>
+<td>Block6</td>
+<td>Block7</td>
+</tr>
+<tr>
+<td>A[1][0]-A[1][7]</td>
+<td>A[1][8]-A[1][15]</td>
+<td>A[1][16]-A[1][23]</td>
+<td>A[1][24]-A[1][31]</td>
+</tr>
+</tbody>
+</table></div>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>Set8</th>
+<th>Set9</th>
+<th>Set10</th>
+<th>Set11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block8</td>
+<td>Block9</td>
+<td>Block10</td>
+<td>Block11</td>
+</tr>
+<tr>
+<td>A[2][0]-A[2][7]</td>
+<td>A[2][8]-A[2][15]</td>
+<td>A[2][16]-A[2][23]</td>
+<td>A[2][24]-A[2][31]</td>
+</tr>
+</tbody>
+</table></div>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>Set12</th>
+<th>Set13</th>
+<th>Set14</th>
+<th>Set15</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block12</td>
+<td>Block13</td>
+<td>Block14</td>
+<td>Block15</td>
+</tr>
+<tr>
+<td>A[3][0]-A[3][7]</td>
+<td>A[3][8]-A[3][15]</td>
+<td>A[3][16]-A[3][23]</td>
+<td>A[3][24]-A[3][31]</td>
+</tr>
+</tbody>
+</table></div>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>Set16</th>
+<th>Set17</th>
+<th>Set18</th>
+<th>Set19</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block16</td>
+<td>Block17</td>
+<td>Block18</td>
+<td>Block19</td>
+</tr>
+<tr>
+<td>A[4][0]-A[4][7]</td>
+<td>A[4][8]-A[4][15]</td>
+<td>A[4][16]-A[4][23]</td>
+<td>A[4][24]-A[4][31]</td>
+</tr>
+</tbody>
+</table></div>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>Set20</th>
+<th>Set21</th>
+<th>Set22</th>
+<th>Set23</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block20</td>
+<td>Block21</td>
+<td>Block22</td>
+<td>Block23</td>
+</tr>
+<tr>
+<td>A[5][0]-A[5][7]</td>
+<td>A[5][8]-A[5][15]</td>
+<td>A[5][16]-A[5][23]</td>
+<td>A[5][24]-A[5][31]</td>
+</tr>
+</tbody>
+</table></div>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>Set24</th>
+<th>Set25</th>
+<th>Set26</th>
+<th>Set27</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block24</td>
+<td>Block25</td>
+<td>Block26</td>
+<td>Block27</td>
+</tr>
+<tr>
+<td>A[6][0]-A[6][7]</td>
+<td>A[6][8]-A[6][15]</td>
+<td>A[6][16]-A[6][23]</td>
+<td>A[6][24]-A[6][31]</td>
+</tr>
+</tbody>
+</table></div>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>Set28</th>
+<th>Set29</th>
+<th>Set30</th>
+<th>Set31</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block28</td>
+<td>Block29</td>
+<td>Block30</td>
+<td>Block31</td>
+</tr>
+<tr>
+<td>A[7][0]-A[7][7]</td>
+<td>A[7][8]-A[7][15]</td>
+<td>A[7][16]-A[7][23]</td>
+<td>A[7][24]-A[7][31]</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里我只列出来了A[0][0] - A[7][31]这8*32个矩阵元素，之后还有3组这样的元素没有列出。s=5，cache中一共只有32个set，因此以后的3组元素的Set编号将会与以上相同，即Set0-31，因此，例如说，A[0][0]和A[8][0]两个数在Cache中将会因为相同的组编号而发生冲突（e=1）. 此外，如果要访问B的元素B[i][j]，因为题目中强调A和B的起始地址间隔保证了是Cache容量的整倍数，B[i][j]和A[i][j]也会发生冲突，即属于同一个组（Set）。</p>
+<h4 id="2优化原理"><a class="markdownIt-Anchor" href="#2优化原理"></a> 2.优化原理</h4>
+<p>下面给出一个简单分析：</p>
+<p>实现一个32x32的矩阵转置至少要两步：</p>
+<p>1.将所有数从矩阵A里读出来</p>
+<p>2.将所有取出来的数写进矩阵B</p>
+<p>读和写都记一次内存访问，一个块可以存8个数，要获取一个块至少要miss一次（miss或者miss+eviction）</p>
+<p>因此，最少的miss次数也要有 32x32x2/8 = 256次</p>
+<p>为了实现这个miss次数，我们必须保证对于每个块都只访问一次！换言之，我们优化的任务也就是尽量减少对同一个块的反复访问！</p>
+<h4 id="3分块优化"><a class="markdownIt-Anchor" href="#3分块优化"></a> 3.分块优化</h4>
+<p>考虑一个普通的矩阵转置函数：</p>
+<figure class="highlight c"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//M=32 N=32</span></span><br><span class="line"><span class="type">void</span> <span class="title function_">trans</span><span class="params">(<span class="type">int</span> M, <span class="type">int</span> N, <span class="type">int</span> A[N][M], <span class="type">int</span> B[M][N])</span></span><br><span class="line">{</span><br><span class="line">    <span class="type">int</span> i, j;</span><br><span class="line">    <span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; N; i++) {</span><br><span class="line">        <span class="keyword">for</span> (j = <span class="number">0</span>; j &lt; M; j++) {</span><br><span class="line">            B[j][i] = A[i][j];</span><br><span class="line">        }</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>这样的访问不具有良好的空间局部性。</p>
+<p>为什么？就只看程序开始的一小部分：</p>
+<figure class="highlight c"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">   i = <span class="number">0</span>: {</span><br><span class="line">      <span class="keyword">for</span> (j = <span class="number">0</span>; j &lt; <span class="number">8</span>; j++) <span class="comment">//loop1</span></span><br><span class="line">          B[j][i] = A[i][j];</span><br><span class="line">      <span class="keyword">for</span> (j = <span class="number">8</span>; j &lt; <span class="number">16</span>; j++) <span class="comment">//loop2</span></span><br><span class="line">          B[j][i] = A[i][j];</span><br><span class="line">}  </span><br></pre></td></tr></tbody></table></figure>
+<p>loop1中B[0-7][0]分别存放在8个块里，因此取这8个块分别访问，产生8个miss，紧接着loop2中的B[8-15][0]和B[0-7][0]组号相同，会把B[0-7][0]全部替换掉！loop1将这八个块都访问了，但是却都只利用了1/8！</p>
+<p>不难想到一种分块方法，将32x32的矩阵分成16个8x8的子矩阵，把loop1访问的8个块充分利用了再替换成下8个块，从而减少miss数。下面实战一下！</p>
+<h3 id="16x16矩阵"><a class="markdownIt-Anchor" href="#16x16矩阵"></a> 16X16矩阵</h3>
+<h4 id="1题目分析"><a class="markdownIt-Anchor" href="#1题目分析"></a> 1.题目分析</h4>
+<p>题目中给的Cache结构是<code>s=4,E=1,b=5</code>，这和上面例子是不一样的！请注意。</p>
+<p>同理，分析一下矩阵在内存中的排布。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>Set0</th>
+<th>Set1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block0</td>
+<td>Block1</td>
+</tr>
+<tr>
+<td>A[0][0]-A[0][7]</td>
+<td>A[0][8]-A[0][15]</td>
+</tr>
+</tbody>
+</table></div>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>Set2</th>
+<th>Set3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block2</td>
+<td>Block3</td>
+</tr>
+<tr>
+<td>A[1][0]-A[1][7]</td>
+<td>A[1][8]-A[1][15]</td>
+</tr>
+</tbody>
+</table></div>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>Set4</th>
+<th>Set5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block4</td>
+<td>Block5</td>
+</tr>
+<tr>
+<td>A[2][0]-A[2][7]</td>
+<td>A[2][8]-A[2][15]</td>
+</tr>
+</tbody>
+</table></div>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>Set6</th>
+<th>Set7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block6</td>
+<td>Block7</td>
+</tr>
+<tr>
+<td>A[3][0]-A[3][7]</td>
+<td>A[3][8]-A[3][15]</td>
+</tr>
+</tbody>
+</table></div>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>Set8</th>
+<th>Set9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block8</td>
+<td>Block9</td>
+</tr>
+<tr>
+<td>A[4][0]-A[4][7]</td>
+<td>A[4][8]-A[4][15]</td>
+</tr>
+</tbody>
+</table></div>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>Set10</th>
+<th>Set11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block10</td>
+<td>Block11</td>
+</tr>
+<tr>
+<td>A[5][0]-A[5][7]</td>
+<td>A[5][8]-A[5][15]</td>
+</tr>
+</tbody>
+</table></div>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>Set12</th>
+<th>Set13</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block12</td>
+<td>Block13</td>
+</tr>
+<tr>
+<td>A[6][0]-A[6][7]</td>
+<td>A[6][8]-A[6][15]</td>
+</tr>
+</tbody>
+</table></div>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>Set14</th>
+<th>Set15</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block14</td>
+<td>Block15</td>
+</tr>
+<tr>
+<td>A[7][0]-A[7][7]</td>
+<td>A[7][8]-A[7][15]</td>
+</tr>
+</tbody>
+</table></div>
+<p>同样的，我只列出来了A[0-7][0-15]的这部分，剩下一半的组编号与这一半完全相同。</p>
+<p><strong>对于16x16矩阵我们该怎么分块？32x32是8x8，那么16x16是不是该分成4x4？什么是我们选择分块策略的决定性因素？</strong></p>
+<p>如果你不知道这个问题的答案，那么我也没办法，<s>因为我也不知道</s>，但是我们可以从下面的做法中得到启发。</p>
+<p>（如果有人研究出了公式请务必教教我，我感觉是可以推导的，但是我不会。。。）</p>
+<h4 id="2解法"><a class="markdownIt-Anchor" href="#2解法"></a> 2.解法</h4>
+<p>首先确定目标： 16x16x2/8 = 64次，外加额外的3次miss（教程有说明），我们优化的极限是67次。</p>
+<p>我们选取8x8的分块策略。</p>
+<p>下面展示其中的一块：位置代表元素的位置，值代表元素所在组</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>Set</th>
+<th>A[i]</th>
+<th>[j]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0-7</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>0-7</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>0-7</td>
+</tr>
+<tr>
+<td>6</td>
+<td>3</td>
+<td>0-7</td>
+</tr>
+<tr>
+<td>8</td>
+<td>4</td>
+<td>0-7</td>
+</tr>
+<tr>
+<td>10</td>
+<td>5</td>
+<td>0-7</td>
+</tr>
+<tr>
+<td>12</td>
+<td>6</td>
+<td>0-7</td>
+</tr>
+<tr>
+<td>14</td>
+<td>7</td>
+<td>0-7</td>
+</tr>
+</tbody>
+</table></div>
+<p>对这一块进行充分利用：</p>
+<figure class="highlight c"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> (k = <span class="number">0</span>; k &lt; <span class="number">8</span>; k++)<span class="comment">//8x8的分块,k代表一个块的开始位置</span></span><br><span class="line">{</span><br><span class="line">    <span class="comment">//取A[k][0-7]会占用Cache的第 2k-2 组</span></span><br><span class="line">    tmp0 = A[k][<span class="number">0</span>];</span><br><span class="line">    tmp1 = A[k][<span class="number">1</span>];</span><br><span class="line">    tmp2 = A[k][<span class="number">2</span>];</span><br><span class="line">    tmp3 = A[k][<span class="number">3</span>];</span><br><span class="line">    tmp4 = A[k][<span class="number">4</span>];</span><br><span class="line">    tmp5 = A[k][<span class="number">5</span>];</span><br><span class="line">    tmp6 = A[k][<span class="number">6</span>];</span><br><span class="line">    tmp7 = A[k][<span class="number">7</span>];</span><br><span class="line">    <span class="comment">//取B[0-7][k]占用Set全部偶数组</span></span><br><span class="line">    B[<span class="number">0</span>][k] = tmp0;</span><br><span class="line">    B[<span class="number">1</span>][k] = tmp1;</span><br><span class="line">    B[<span class="number">2</span>][k] = tmp2;</span><br><span class="line">    B[<span class="number">3</span>][k] = tmp3;</span><br><span class="line">    B[<span class="number">4</span>][k] = tmp4;</span><br><span class="line">    B[<span class="number">5</span>][k] = tmp5;</span><br><span class="line">    B[<span class="number">6</span>][k] = tmp6;</span><br><span class="line">    B[<span class="number">7</span>][k] = tmp7;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>分析：对于每一个k，读取A造成一次miss。k=0时，读取B造成8次miss，k&gt;0时，由于读取A会挤占掉一个B的block，因此每个k会导致B重读一次，造成1次miss。</p>
+<p>如果不算A,B相互替换而造成的miss数，A,B的block利用率均为100%，而相互排挤导致了8次额外的miss。这个块一共产生了8+7+8=23次miss。</p>
+<p>那我们这样优化的结果是不是 24*4+3 = 99次呢？</p>
+<p>还真不是，考虑以下情景：</p>
+<figure class="highlight c"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> (k = <span class="number">8</span>; k &lt; <span class="number">15</span>; k++)<span class="comment">//8x8的分块,k代表一个块的开始位置</span></span><br><span class="line">{</span><br><span class="line">    <span class="comment">//取A[k][0-7]会占用Cache的第 2k-2 组</span></span><br><span class="line">    tmp0 = A[k][<span class="number">0</span>];</span><br><span class="line">    tmp1 = A[k][<span class="number">1</span>];</span><br><span class="line">    tmp2 = A[k][<span class="number">2</span>];</span><br><span class="line">    tmp3 = A[k][<span class="number">3</span>];</span><br><span class="line">    tmp4 = A[k][<span class="number">4</span>];</span><br><span class="line">    tmp5 = A[k][<span class="number">5</span>];</span><br><span class="line">    tmp6 = A[k][<span class="number">6</span>];</span><br><span class="line">    tmp7 = A[k][<span class="number">7</span>];</span><br><span class="line">    <span class="comment">//取B[0-7][k]占用Set全部奇数组</span></span><br><span class="line">    B[<span class="number">0</span>][k] = tmp0;</span><br><span class="line">    B[<span class="number">1</span>][k] = tmp1;</span><br><span class="line">    B[<span class="number">2</span>][k] = tmp2;</span><br><span class="line">    B[<span class="number">3</span>][k] = tmp3;</span><br><span class="line">    B[<span class="number">4</span>][k] = tmp4;</span><br><span class="line">    B[<span class="number">5</span>][k] = tmp5;</span><br><span class="line">    B[<span class="number">6</span>][k] = tmp6;</span><br><span class="line">    B[<span class="number">7</span>][k] = tmp7;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>我们发现，这一块居然没有冲突！这一块只产生16个miss。</p>
+<p>事实上，只有对角线上的块才会产生冲突，而别的块都没有这样的冲突！</p>
+<p>因此，最后的miss数是： 23*2 + 16*2 +3 = 81！</p>
+<p>这不就过了吗！</p>
+<h4 id="3excellent优化思路"><a class="markdownIt-Anchor" href="#3excellent优化思路"></a> 3.Excellent优化思路</h4>
+<p>聪明如你一定已经知道怎么优化了！</p>
+<p>不知道的话还是要自己多思考一下哦~</p>
+<p>没错，对角线上的块会产生14次额外的miss，这是我们不能忍受的。</p>
+<p>怎么才能避免A和B的冲突？一个解决方案是开64个临时变量，将A的数据全部读取暂存，再全部放入B中。</p>
+<p>很显然，上面只是我说着玩的，因为限制了只能有12个临时变量，那该怎么办呢？</p>
+<p>没错，用B来暂存一下。寄存器有限，但是B我们可以随意更改呀~</p>
+<p>核心思想是先暂存在B里，等A的下一行的元素访问完了再转置。</p>
+<p>愿意写的自己写写吧,可以达到理论最优67个。</p>
+<h3 id="32x32矩阵"><a class="markdownIt-Anchor" href="#32x32矩阵"></a> 32X32矩阵</h3>
+<h4 id="1解法"><a class="markdownIt-Anchor" href="#1解法"></a> 1.解法</h4>
+<p>都写到这里了，我也懒得再画一遍内存图了，大家自己画一画就好了。基本的思想和之前还是一模一样的！</p>
+<p>唯一不同于16x16的是，我们发现如果8x8分块的话，不仅A,B之间有冲突，甚至就连A,B内部上四行和下四行都有冲突！</p>
+<p>难道要用4x4？不行，4x4引入新问题：一个block有8个数，你都只用4个，那miss率不得上天去了！</p>
+<p>因此我们想要结合两者的优点：使用8x8的分块，但是在内部以4x4为单位操作，先完全操作上半4x8，再操作下半。</p>
+<blockquote>
+<p>提示：在考虑能不能AC而不是Excellent时，应先不要考虑A1A2 和B1B2的冲突，而是着眼于A1A2 和A3A4的冲突</p>
+<p>因为只有对角线块会产生A,B之间的冲突，而每个块A1A2 和 A3A4都是冲突的！</p>
+</blockquote>
+<p>如果把一个8x8的块分为4份：</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th><strong>A1</strong></th>
+<th><strong>A2</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A3</strong></td>
+<td><strong>A4</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>块内的操作可以分成以下步骤:</p>
+<ul>
+<li>步骤一
+<ul>
+<li>将A1, A2数据复制给B1, B2</li>
+</ul>
+</li>
+<li>步骤二
+<ul>
+<li>将A3的数据传给B2，同时，B2的数据传给B3（这里注意如何利用8个临时变量来保证不会产生额外的miss，这个比较tricky）</li>
+</ul>
+</li>
+<li>步骤三
+<ul>
+<li>将A4复制给B4</li>
+</ul>
+</li>
+</ul>
+<p>代码就自己写啦~</p>
+<h4 id="2miss分析"><a class="markdownIt-Anchor" href="#2miss分析"></a> 2.miss分析</h4>
+<p>非对角线块只有上下冲突，我们已经解决了，因此只有16个miss！还是很牛的！</p>
+<p>但是还有4大个对角线块，我们没有做任何优化，因此每个对角线块都会额外产生19个miss！恁多！</p>
+<p>幸运的是，即便如此，总miss仍然小于400！过了！！那要不然就不优化了吧。</p>
+<h4 id="3excellent优化思路-2"><a class="markdownIt-Anchor" href="#3excellent优化思路-2"></a> <strong>3.Excellent优化思路</strong></h4>
+<p>不行，就是要优化！</p>
+<p>同样的，优化的思路就是去尝试解决对角线块的冲突问题。</p>
+<p>我的想法很简单，块内有3个操作步骤，每一步都可以当做独立的一部分进行优化（就像16x16矩阵中的那样）</p>
+<p>但是我没办法优化优化到理论最优解，作业太多，遂放弃。</p>
+<p>具体就不细讲了，感兴趣的自己可以研究一下。</p>
+<p>补：</p>
+<p><strong>我找到一篇文章，里面的思路可以把这道题优化到理论最优解259次（只能膜了，非常巧妙）</strong></p>
+<p><strong><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/387662272">https://zhuanlan.zhihu.com/p/387662272</a></strong></p>
+</article>
+<div class="article-footer slide-up">
+    <section id="license">
+      <div class="header"><span>License</span></div>
+      <div class="body"><p>本文采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">署名-非商业性使用-相同方式共享 4.0 国际</a> 许可协议，转载请注明出处。</p>
+</div>
+    </section>
+    
+
+
+    <section id="share">
+      <div class="header"><span>Share</span></div>
+      <div class="body">
+        <div class="link"><input class="copy-area" readonly="true" id="copy-link" value="https://pcpas.github.io/pcpa-site/blog/posts/buaa-2022-cache-lab/"></div>
+        <div class="social-wrap dis-select"><a class="social share-item wechat" onclick="util.toggle(&quot;qrcode-wechat&quot;)"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/b32ef3da1162a.svg"></a><a class="social share-item link" onclick="util.copy(&quot;copy-link&quot;, &quot;Copied!&quot;)"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/8411ed322ced6.svg"></a></div>
+        
+        <div class="qrcode" id="qrcode-wechat" style="opacity:0;height:0">
+          <img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&amp;data=https%3A%2F%2Fpcpas.github.io%2Fpcpa-site%2Fblog%2Fposts%2Fbuaa-2022-cache-lab%2F">
+        </div>
+        
+      </div>
+    </section>
+    </div>
+
+<div class="related-wrap slide-up" id="read-next"><section class="body"><div class="item" id="prev"><div class="note">Newer</div><a href="/pcpa-site/blog/posts/os-lab-1-kernel-boot/">OS_lab1_内核启动</a></div><div class="item" id="next"><div class="note">Older</div><a href="/pcpa-site/blog/posts/mediapipe-introduction/">MediaPipe扫盲</a></div></section></div>
+
+
+
+
+
+
+<footer class="page-footer slide-up footnote"><hr><div class="text"><p>本站由 <a href="/pcpa-site/">pcpa</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.42.1">Stellar 1.42.1</a> 主题创建。<br>
+本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+<div class="main-mask" onclick="sidebar.dismiss()"></div></div><aside class="l_right"><div class="widgets">
+
+
+
+<widget class="widget-wrapper slide-up toc" id="data-toc" collapse="false"><div class="widget-header dis-select"><span class="name">On This Page</span><a class="cap-action" onclick="sidebar.toggleTOC()"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg></a></div><div class="widget-body"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#cachelab%E9%99%84excellent%E4%BC%98%E5%8C%96%E6%80%9D%E8%B7%AF"><span class="toc-text"> CacheLab（附Excellent优化思路）</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-text"> 前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9F%BA%E7%A1%80%E6%A6%82%E5%BF%B5"><span class="toc-text"> 基础概念</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%BB%E5%AD%98"><span class="toc-text"> 主存</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#cache"><span class="toc-text"> Cache</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9B%BF%E6%8D%A2%E7%AD%96%E7%95%A5"><span class="toc-text"> 替换策略</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#part1-cache%E6%A8%A1%E6%8B%9F%E5%99%A8"><span class="toc-text"> Part1-Cache模拟器</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BB%93%E6%9E%84"><span class="toc-text"> 结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B9%E6%B3%95"><span class="toc-text"> 方法</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%A7%A3%E6%9E%90"><span class="toc-text"> 解析</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#part2-cache%E5%8F%8B%E5%A5%BD%E7%9A%84%E7%9F%A9%E9%98%B5%E8%BD%AC%E7%BD%AE"><span class="toc-text"> Part2-Cache友好的矩阵转置</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BE%8B%E5%AD%90"><span class="toc-text"> 例子</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1%E9%A6%96%E5%85%88%E7%90%86%E8%A7%A3%E7%9F%A9%E9%98%B5%E5%9C%A8%E5%86%85%E5%AD%98%E4%B8%AD%E6%80%8E%E4%B9%88%E5%82%A8%E5%AD%98"><span class="toc-text"> 1.首先理解矩阵在内存中怎么储存</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2%E4%BC%98%E5%8C%96%E5%8E%9F%E7%90%86"><span class="toc-text"> 2.优化原理</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3%E5%88%86%E5%9D%97%E4%BC%98%E5%8C%96"><span class="toc-text"> 3.分块优化</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#16x16%E7%9F%A9%E9%98%B5"><span class="toc-text"> 16X16矩阵</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1%E9%A2%98%E7%9B%AE%E5%88%86%E6%9E%90"><span class="toc-text"> 1.题目分析</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2%E8%A7%A3%E6%B3%95"><span class="toc-text"> 2.解法</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3excellent%E4%BC%98%E5%8C%96%E6%80%9D%E8%B7%AF"><span class="toc-text"> 3.Excellent优化思路</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#32x32%E7%9F%A9%E9%98%B5"><span class="toc-text"> 32X32矩阵</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1%E8%A7%A3%E6%B3%95"><span class="toc-text"> 1.解法</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2miss%E5%88%86%E6%9E%90"><span class="toc-text"> 2.miss分析</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3excellent%E4%BC%98%E5%8C%96%E6%80%9D%E8%B7%AF-2"><span class="toc-text"> 3.Excellent优化思路</span></a></li></ol></li></ol></li></ol></li></ol></div><div class="widget-footer"><a class="top" onclick="util.scrollTop()"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" fill-rule="evenodd" d="M11.9426 1.25H12.0574C14.3658 1.24999 16.1748 1.24998 17.5863 1.43975C19.031 1.63399 20.1711 2.03933 21.0659 2.93414C21.9607 3.82895 22.366 4.96897 22.5603 6.41371C22.75 7.82519 22.75 9.63423 22.75 11.9426V12.0574C22.75 14.3658 22.75 16.1748 22.5603 17.5863C22.366 19.031 21.9607 20.1711 21.0659 21.0659C20.1711 21.9607 19.031 22.366 17.5863 22.5603C16.1748 22.75 14.3658 22.75 12.0574 22.75H11.9426C9.63423 22.75 7.82519 22.75 6.41371 22.5603C4.96897 22.366 3.82895 21.9607 2.93414 21.0659C2.03933 20.1711 1.63399 19.031 1.43975 17.5863C1.24998 16.1748 1.24999 14.3658 1.25 12.0574V11.9426C1.24999 9.63423 1.24998 7.82519 1.43975 6.41371C1.63399 4.96897 2.03933 3.82895 2.93414 2.93414C3.82895 2.03933 4.96897 1.63399 6.41371 1.43975C7.82519 1.24998 9.63423 1.24999 11.9426 1.25ZM6.61358 2.92637C5.33517 3.09825 4.56445 3.42514 3.9948 3.9948C3.42514 4.56445 3.09825 5.33517 2.92637 6.61358C2.75159 7.91356 2.75 9.62177 2.75 12C2.75 14.3782 2.75159 16.0864 2.92637 17.3864C3.09825 18.6648 3.42514 19.4355 3.9948 20.0052C4.56445 20.5749 5.33517 20.9018 6.61358 21.0736C7.91356 21.2484 9.62177 21.25 12 21.25C14.3782 21.25 16.0864 21.2484 17.3864 21.0736C18.6648 20.9018 19.4355 20.5749 20.0052 20.0052C20.5749 19.4355 20.9018 18.6648 21.0736 17.3864C21.2484 16.0864 21.25 14.3782 21.25 12C21.25 9.62177 21.2484 7.91356 21.0736 6.61358C20.9018 5.33517 20.5749 4.56445 20.0052 3.9948C19.4355 3.42514 18.6648 3.09825 17.3864 2.92637C16.0864 2.75159 14.3782 2.75 12 2.75C9.62177 2.75 7.91356 2.75159 6.61358 2.92637ZM12 9.56066L9.53033 12.0303C9.23744 12.3232 8.76256 12.3232 8.46967 12.0303C8.17678 11.7374 8.17678 11.2626 8.46967 10.9697L11.4697 7.96967C11.7626 7.67678 12.2374 7.67678 12.5303 7.96967L15.5303 10.9697C15.8232 11.2626 15.8232 11.7374 15.5303 12.0303C15.2374 12.3232 14.7626 12.3232 14.4697 12.0303L12 9.56066ZM12 13.5607L9.53033 16.0303C9.23744 16.3232 8.76256 16.3232 8.46967 16.0303C8.17678 15.7374 8.17678 15.2626 8.46967 14.9697L11.4697 11.9697C11.7626 11.6768 12.2374 11.6768 12.5303 11.9697L15.5303 14.9697C15.8232 15.2626 15.8232 15.7374 15.5303 16.0303C15.2374 16.3232 14.7626 16.3232 14.4697 16.0303L12 13.5607Z" clip-rule="evenodd"></path></svg><span>Scroll to Top</span></a></div></widget>
+</div></aside><div class="float-panel">
+  <button type="button" style="display:none" class="laptop-only rightbar-toggle mobile" onclick="sidebar.rightbar()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg>
+  </button>
+  <button type="button" style="display:none" class="mobile-only leftbar-toggle mobile" onclick="sidebar.leftbar()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 11c0-3.771 0-5.657 1.172-6.828C4.343 3 6.229 3 10 3h4c3.771 0 5.657 0 6.828 1.172C22 5.343 22 7.229 22 11v2c0 3.771 0 5.657-1.172 6.828C19.657 21 17.771 21 14 21h-4c-3.771 0-5.657 0-6.828-1.172C2 18.657 2 16.771 2 13z"></path><path id="sep" stroke-linecap="round" d="M5.5 10h6m-5 4h4m4.5 7V3"></path></g></svg>
+  </button>
+</div>
+</div><div class="scripts">
+
+
+<script type="text/javascript">
+  window.canonical = {"originalHost":"pcpas.github.io","officialHosts":["localhost"],"encoded":"cGNwYXMuZ2l0aHViLmlv"};
+  window.canonical["param"] = {"permalink":"https://pcpas.github.io/pcpa-site/blog/posts/buaa-2022-cache-lab/","checklink":"/js/plugins/video.js"};
+  // Fix: Ensure page is at the correct top position on data load
+  if (history.scrollRestoration) {
+    history.scrollRestoration = 'auto';
+  }
+  (function() {
+    const scrollHandler = () => {
+      const wikiCover = document.querySelector('#l_cover .l_cover.wiki');
+      const startEl = document.getElementById('start');
+      // 存在有效锚点时，等待布局稳定后滚动到目标
+      // （浏览器原生锚点滚动发生在布局完成前，长文章的懒加载图片/异步组件会把目标顶偏）
+      const hash = window.location.hash;
+      if (hash.length > 1) {
+        let anchorId = hash.slice(1);
+        try {
+          anchorId = decodeURIComponent(anchorId);
+        } catch (e) {
+          // 片段含非法编码时按原样查找
+        }
+        const anchor = document.getElementById(anchorId);
+        if (anchor) {
+          // #start 锚点贴顶，不预留 offset；其余锚点与 TOC 点击滚动保持一致
+          const offset = anchorId === 'start' ? 0 : 32;
+          const targetY = () => anchor.getBoundingClientRect().top + window.scrollY - offset;
+          let timer = null;
+          let lastY = null;
+          let quiet = 0;
+          let attempts = 0;
+          // 记录最近一次资源加载完成时间，判断异步数据/图片是否仍在改变布局
+          let lastResourceTime = performance.now();
+          let observer = null;
+          try {
+            observer = new PerformanceObserver(function (list) {
+              lastResourceTime = performance.now();
+            });
+            observer.observe({ entryTypes: ['resource'] });
+          } catch (e) {}
+          // 统计进行中的 fetch/XHR 请求，异步组件（timeline 等）未完成前不判定布局稳定
+          let pendingRequests = 0;
+          const trackRequest = (fn) => {
+            pendingRequests++;
+            try {
+              const result = fn();
+              if (result && typeof result.finally === 'function') {
+                result.finally(function () {
+                  pendingRequests = Math.max(0, pendingRequests - 1);
+                });
+              } else {
+                pendingRequests = Math.max(0, pendingRequests - 1);
+              }
+              return result;
+            } catch (e) {
+              pendingRequests = Math.max(0, pendingRequests - 1);
+              throw e;
+            }
+          };
+          if (typeof window.fetch === 'function') {
+            const origFetch = window.fetch.bind(window);
+            window.fetch = function () {
+              const args = arguments;
+              return trackRequest(function () {
+                return origFetch.apply(window, args);
+              });
+            };
+          }
+          if (window.XMLHttpRequest) {
+            const origOpen = window.XMLHttpRequest.prototype.open;
+            const origSend = window.XMLHttpRequest.prototype.send;
+            window.XMLHttpRequest.prototype.open = function () {
+              this.__anchorTracked = true;
+              return origOpen.apply(this, arguments);
+            };
+            window.XMLHttpRequest.prototype.send = function () {
+              if (this.__anchorTracked) {
+                pendingRequests++;
+                const done = () => {
+                  if (this.__anchorTracked) {
+                    this.__anchorTracked = false;
+                    pendingRequests = Math.max(0, pendingRequests - 1);
+                  }
+                };
+                this.addEventListener('loadend', done);
+              }
+              return origSend.apply(this, arguments);
+            };
+          }
+          const cancel = () => {
+            if (timer !== null) {
+              clearInterval(timer);
+              timer = null;
+            }
+            if (observer !== null) {
+              try {
+                observer.disconnect();
+              } catch (e) {}
+            }
+          };
+          const adjust = () => {
+            const y = targetY();
+            const atTarget = Math.abs(window.scrollY - y) <= 2;
+            if (!atTarget || lastY === null || Math.abs(y - lastY) > 2) {
+              window.scrollTo({ top: y, behavior: 'instant' });
+              lastY = y;
+              quiet = 0;
+            } else {
+              quiet++;
+            }
+            attempts++;
+            const resourceQuiet = performance.now() - lastResourceTime > 3000;
+            // 位置连续 1.8 秒无变化、无进行中的请求且最近 3 秒无资源加载才视为稳定；最长等待 30 秒
+            if ((quiet >= 3 && pendingRequests === 0 && resourceQuiet) || attempts >= 50) {
+              cancel();
+            }
+          };
+          requestAnimationFrame(() => {
+            // 锚点链接打开时直接定位，不做动画；用户主动点击（如 TOC）仍走平滑滚动
+            window.scrollTo({ top: targetY(), behavior: 'instant' });
+            timer = setInterval(adjust, 600);
+          });
+          // 用户主动滚动时停止自动校正
+          window.addEventListener('wheel', cancel, { passive: true });
+          window.addEventListener('touchstart', cancel, { passive: true });
+          window.addEventListener('mousedown', cancel, { passive: true });
+          window.addEventListener('keydown', cancel, { passive: true });
+          return;
+        }
+      }
+      if (wikiCover && startEl) {
+        window.scrollTo(0, startEl.offsetTop);
+      } else {
+        window.scrollTo(0, 0);
+      }
+    };
+    if (document.readyState !== 'loading') scrollHandler();
+    else document.addEventListener('DOMContentLoaded', scrollHandler);
+  })();
+  const ctx = {
+    date_suffix: {
+      just: `Just`,
+      min: `minutes ago`,
+      hour: `hours ago`,
+      day: `days ago`,
+    },
+    root : `/pcpa-site/`,
+    tag_plugins: {
+      chat: Object.assign({"api":"https://siteinfo.listentothewind.cn/api/v1"}),
+    },
+    // 图标由构建期生成的 /js/stellar-icons.js 填充（defer，早于 DOMContentLoaded 就绪）
+    icons: {},
+    services: {"mdrender":{"js":"/js/services/mdrender.js"},"siteinfo":{"js":"/js/services/siteinfo.js","api":null},"ghinfo":{"js":"/js/services/ghinfo.js"},"rating":{"js":"/js/services/rating.js","api":"https://star-vote.xaox.cc/api/rating"},"vote":{"js":"/js/services/vote.js","api":"https://star-vote.xaox.cc/api/vote"},"sites":{"js":"/js/services/sites.js"},"friends":{"js":"/js/services/friends.js"},"friends_and_posts":{"js":"/js/services/friends_and_posts.js"},"timeline":{"js":"/js/services/timeline.js"},"fcircle":{"js":"/js/services/fcircle.js"},"weibo":{"js":"/js/services/weibo.js"},"memos":{"js":"/js/services/memos.js"},"voice":{"js":"/js/plugins/voice.js"},"video":{"js":"/js/plugins/video.js"},"download-file":{"js":"/js/plugins/download-file.js"},"twikoo":{"js":"/js/services/twikoo_latest_comment.js"},"waline":{"js":"/js/services/waline_latest_comment.js"},"artalk":{"js":"/js/services/artalk_latest_comment.js"},"giscus":{"js":"/js/services/giscus_latest_comment.js"},"contributors":{"edit_this_page":{"_posts/":null,"wiki/stellar/":"https://github.com/xaoxuu/hexo-theme-stellar-docs/blob/main/"},"js":"/js/services/contributors.js"},"rss":{"js":"/js/services/rss.js"}},
+  };
+
+  // required plugins (only load if needs)
+  if (`local_search`) {
+    ctx.search = {};
+    ctx.search.service = `local_search`;
+    if (ctx.search.service == 'local_search') {
+      let service_obj = Object.assign({}, `{"field":"all","path":"/search.json","content":true,"lazy_load":true,"cache_ttl":86400,"skip_search":null,"sort":"-date"}`);
+      ctx.search[ctx.search.service] = service_obj;
+    }
+  }
+  const def = {
+    avatar: `https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/3442075.svg`,
+    cover: `https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg`,
+    loading: `https://api.iconify.design/eos-icons:three-dots-loading.svg?color=%231cd0fd`,
+    data_cache: {"enable":true,"default_ttl":3600,"ttl":{"giscus":600,"waline":600,"artalk":600,"memos":600,"memos-user":86400,"sites":86400,"friends":86400,"friends_and_posts":86400,"siteinfo":86400},"max_entries":200},
+  };
+  const deps = {
+    marked: `https://gcore.jsdelivr.net/npm/marked@13.0/lib/marked.umd.min.js`,
+    lazyload: `https://gcore.jsdelivr.net/npm/vanilla-lazyload@19.1/dist/lazyload.min.js`
+  }
+
+  // 主题切换提示文案（供 /js/theme.js 使用）
+  window.__STELLAR_I18N__ = {
+    light: `Switched to Light Mode`,
+    dark: `Switched to Dark Mode`,
+    auto: `Switched to Auto Mode`,
+  };
+
+  // 搜索跳转高亮：URL 带 ?kw= 时按需加载，定位正文中的匹配词
+  (function () {
+    try {
+      if (!window.location.search) return;
+      if (!new URLSearchParams(window.location.search).has('kw')) return;
+      document.addEventListener('DOMContentLoaded', function () {
+        // utils 由 /js/utils.js 定义（同时暴露 window.utils）；
+        // 未就绪时由 bootstrap 队列兜底，此处按就绪状态判断
+        if (typeof utils === 'object' && typeof utils.js === 'function') {
+          utils.js('/js/search/highlight.js', { defer: true }).catch(function () {});
+        }
+      });
+    } catch (e) {}
+  })();
+</script>
+
+
+<script>
+  // 插件注册队列：utils.js 尚未就绪时先缓存注册请求，就绪后统一补跑，
+  // 保证解析期注册的插件不因加载时序丢失。
+  window.stellar = window.stellar || {};
+  window.stellar._pluginQueue = window.stellar._pluginQueue || [];
+  window.stellar.initPlugin = function (fn, name, options) {
+    if (typeof utils === 'object' && typeof utils.initPlugin === 'function') {
+      return utils.initPlugin(fn, name, options);
+    }
+    window.stellar._pluginQueue.push({ fn: fn, name: name, options: options || {} });
+  };
+  window.stellar._flushPlugins = function () {
+    var pending = window.stellar._pluginQueue.splice(0);
+    if (typeof utils !== 'object' || typeof utils.initPlugin !== 'function') return;
+    for (var i = 0; i < pending.length; i++) {
+      try {
+        utils.initPlugin(pending[i].fn, pending[i].name, pending[i].options);
+      } catch (e) {
+        console.error('[Stellar] 插件补注册失败:', e);
+      }
+    }
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    if (typeof utils === 'object') return;
+    // utils 未就绪时补载；加载成功后由 utils.js 内部补跑插件队列
+    var s = document.createElement('script');
+    // 用 setAttribute 赋值 src，避免被基于 `s.src = "..."` 的正则
+    // （图片懒加载 / 脚本延迟优化器）误改写
+    s.setAttribute('src', '/pcpa-site/js/utils.js?v=1.42.1');
+    s.async = false;
+    s.onerror = function () {
+      console.error('[Stellar] 无法加载 /js/utils.js，已启用内容兜底显示（sr-fallback）');
+      document.documentElement.classList.add('sr-fallback');
+    };
+    document.head.appendChild(s);
+  });
+</script>
+
+
+<!-- core: utils 必须同步加载（页尾内联插件片段在解析期即调用 utils.initPlugin） -->
+<script src="/pcpa-site/js/utils.js?v=1.42.1"></script>
+<script>
+  // 解析期检测 utils 是否已就绪；未就绪时同步补载，
+  // 保证「utils 先于页尾插件片段定义」的不变量。
+  if (typeof utils === 'undefined') {
+    document.write('<script src="/pcpa-site/js/utils.js?v=1.42.1"><\/script>');
+  }
+</script>
+<script defer="" src="/pcpa-site/js/stellar-icons.js?v=1.42.1"></script>
+<!-- 非首屏图标异步加载：占位符替换依赖构建期生成的 js/icons/{ns}.json -->
+<script defer="" src="/pcpa-site/js/icons.js?v=1.42.1" data-version="1.42.1"></script>
+<script src="/pcpa-site/js/main.js?v=1.42.1" defer=""></script>
+<script defer="" src="/pcpa-site/js/theme.js?v=1.42.1"></script>
+
+
+
+<script>
+  // 先声明配置与初始化监听，再异步加载库：
+  // 保证库执行时 lazyLoadOptions 已就绪，避免 async 脚本抢先执行导致自初始化失败
+  // https://www.npmjs.com/package/vanilla-lazyload
+  // Set the options globally
+  // to make LazyLoad self-initialize
+  window.lazyLoadOptions = {
+    elements_selector: ".lazy",
+    callback_loaded: (el) => {
+      el.classList.add('loaded');
+      // {% image %} 没有 .lazy-box 包裹，回退到父元素查找加载图标
+      const wrapper = el.closest('.lazy-box') || el.parentElement;
+      const icon = wrapper?.querySelector('.lazy-icon');
+      if (icon) icon.remove();
+    }
+  };
+  // 监听初始化事件，获取 LazyLoad 实例
+  window.addEventListener(
+    "LazyLoad::Initialized",
+    function (event) {
+      window.lazyLoadInstance = event.detail.instance;
+    },
+    false
+  );
+  document.addEventListener('DOMContentLoaded', function () {
+    window.lazyLoadInstance?.update();
+  });
+
+  // 兜底：动态插入的 .lazy 元素（如站点自定义脚本在 update() 之后追加的图片）
+  // 不会被 vanilla-lazyload 自动扫描，未注册的 img.lazy 会被 CSS opacity:0 永久隐藏。
+  // MutationObserver 检测到新增 .lazy 元素后自动调用 update() 重新注册。
+  if (window.MutationObserver) {
+    window.lazyMutationObserver = new MutationObserver((mutations) => {
+      if (window.lazyMutationObserver._pending) return;
+      const hasLazy = mutations.some((m) =>
+        Array.prototype.some.call(m.addedNodes, (node) =>
+          node.nodeType === 1 &&
+          (node.matches?.('.lazy') || !!node.querySelector?.('.lazy'))
+        )
+      );
+      if (!hasLazy) return;
+      window.lazyMutationObserver._pending = requestAnimationFrame(() => {
+        window.lazyMutationObserver._pending = null;
+        window.lazyLoadInstance?.update();
+      });
+    });
+    window.lazyMutationObserver.observe(document.documentElement, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+  window.wrapLazyloadImages = (container) => {
+    if (typeof container === 'string') {
+      container = document.querySelector(container);
+    }
+    if (!container) return;
+
+    const images = container.querySelectorAll('img');
+    images.forEach((img) => {
+      if (img.classList.contains('lazy')) return;
+
+      const src = img.getAttribute('src');
+      if (!src) return;
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'lazy-box';
+
+      const newImg = img.cloneNode();
+      newImg.removeAttribute('src');
+      newImg.setAttribute('data-src', src);
+      newImg.classList.add('lazy');
+
+      const icon = document.createElement('div');
+      icon.className = 'lazy-icon';
+      if (def.loading) {
+        icon.style.backgroundImage = `url("${def.loading}")`;
+      }
+
+      wrapper.appendChild(newImg);
+      wrapper.appendChild(icon);
+
+      img.replaceWith(wrapper);
+    });
+
+    // 通知 LazyLoad 更新
+    if (window.lazyLoadInstance?.update) {
+      window.lazyLoadInstance.update();
+    }
+  }
+</script>
+<script async="" src="https://gcore.jsdelivr.net/npm/vanilla-lazyload@19.1/dist/lazyload.min.js"></script>
+
+
+<!-- optional -->
+
+
+
+<script defer="" src="/pcpa-site/js/services.js?v=1.42.1"></script>
+<script>
+  // 防御：bootstrap 被第三方优化器改写/移除导致 window.stellar.initPlugin 缺失时，
+  // 在此补一个等价注册点：utils 就绪时直接委托，未就绪时入队，utils 加载后自动补跑。
+  if (typeof window.stellar === 'undefined' || typeof window.stellar.initPlugin !== 'function') {
+    window.stellar = window.stellar || {};
+    window.stellar._pluginQueue = window.stellar._pluginQueue || [];
+    window.stellar.initPlugin = function (fn, name, options) {
+      if (typeof utils === 'object' && typeof utils.initPlugin === 'function') {
+        return utils.initPlugin(fn, name, options);
+      }
+      window.stellar._pluginQueue.push({ fn: fn, name: name, options: options || {} });
+    };
+    window.stellar._flushPlugins = function () {
+      var pending = window.stellar._pluginQueue.splice(0);
+      if (typeof utils !== 'object' || typeof utils.initPlugin !== 'function') return;
+      for (var i = 0; i < pending.length; i++) {
+        try {
+          utils.initPlugin(pending[i].fn, pending[i].name, pending[i].options);
+        } catch (e) {
+          console.error('[Stellar] 插件补注册失败:', e);
+        }
+      }
+    };
+  }
+</script>
+
+<script>
+  window.addEventListener('DOMContentLoaded', (event) => {
+    ctx.search = Object.assign({}, ctx.search, {
+      path: `/search.json`,
+      local_search: {"field":"all","path":"/search.json","content":true,"lazy_load":true,"cache_ttl":86400,"skip_search":null,"sort":"-date"},
+    });
+    utils.js('/js/search/local-search.js', { defer: true });
+  });
+</script>
+<script>
+  window.FPConfig = {
+    delay: 0,
+    ignoreKeywords: [],
+    maxRPS: 5,
+    hoverDelay: 25
+  };
+</script>
+<script defer="" src="https://gcore.jsdelivr.net/npm/flying-pages@2/flying-pages.min.js"></script><script>
+  ctx.fancybox = {
+    mode: `auto`,
+    selector: `.timenode p>img`,
+    css: `https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css`,
+    js: `https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js`
+  };
+  // auto=按需：页面存在可弹窗图片才加载；global=全局：所有页面加载
+  const isGlobal = ctx.fancybox.mode === 'global';
+  // 评论区图片（artalk/twikoo/waline）显示较小，自动支持放大；
+  // 仅绑定各评论服务的评论内容区，编辑器、表情面板等非内容区图片不弹窗
+  var selector = '[data-fancybox]:not(.error), .with-fancybox .atk-content img:not([atk-emoticon]):not([class*="emo"]), .with-fancybox .tk-content img:not([atk-emoticon]):not([class*="emo"]), .with-fancybox .wl-content img:not([atk-emoticon]):not([class*="emo"])';
+  if (ctx.fancybox.selector) {
+    selector += `, ${ctx.fancybox.selector}`
+  }
+  var needFancybox = isGlobal;
+  if (!needFancybox) {
+    needFancybox = document.querySelectorAll(selector).length !== 0;
+    if (!needFancybox) {
+      // 图片型评论系统容器：评论区图片小图需要 fancybox
+      const withFancybox = document.getElementsByClassName('with-fancybox');
+      if (withFancybox != undefined && withFancybox.length > 0) {
+        needFancybox = true;
+      }
+    }
+    if (!needFancybox) {
+      // 动态数据服务：memos 渲染的图片需要 fancybox
+      const memos = document.getElementsByClassName('ds-memos');
+      if (memos != undefined && memos.length > 0) {
+        needFancybox = true;
+      }
+    }
+  }
+  if (needFancybox) {
+    utils.css(`/pcpa-site/css/plugins/fancybox.css?v=1.42.1`);
+    utils.css(ctx.fancybox.css);
+    utils.js(ctx.fancybox.js, { defer: true }).then(function () {
+      if (isGlobal) {
+        // 全局模式：正文所有非内联图片均可弹窗
+        selector += ', .md-text img:not(.inline):not([atk-emoticon])';
+      }
+      Fancybox.bind(selector, {
+        hideScrollbar: false,
+        Thumbs: {
+          autoStart: false,
+        },
+        caption: (fancybox, slide) => {
+          return slide.triggerEl.alt || slide.triggerEl.dataset.caption || null
+        }
+      });
+    })
+  }
+</script>
+<script>
+  stellar.initPlugin(() => {
+    const swiper_api = document.getElementById('swiper-api');
+    if (swiper_api != undefined) {
+      utils.css(`/pcpa-site/css/plugins/swiper.css?v=1.42.1`);
+      utils.css(`https://unpkg.com/swiper@10.3/swiper-bundle.min.css`);
+      utils.js(`https://unpkg.com/swiper@10.3/swiper-bundle.min.js`, { defer: true }).then(function () {
+        const effect = swiper_api.getAttribute('effect') || '';
+        var swiper = new Swiper('.swiper#swiper-api', {
+          slidesPerView: 'auto',
+          spaceBetween: 8,
+          centeredSlides: true,
+          effect: effect,
+          rewind: true,
+          pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+          },
+          navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+          },
+        });
+      })
+    }
+  }, 'swiper');
+</script>
+<script>
+  (function () {
+    // 兜底看门狗独立于插件初始化：3 秒内未完成 reveal 时强制显示 .slide-up 内容
+    let fallbackApplied = false;
+    const revealFallback = () => {
+      if (fallbackApplied) return;
+      fallbackApplied = true;
+      document.documentElement.classList.add('sr-fallback');
+    };
+    const watchdog = setTimeout(() => revealFallback(), 3000);
+
+    stellar.initPlugin(() => {
+      const els = Array.prototype.slice.call(document.querySelectorAll('.slide-up'));
+      if (els.length === 0) {
+        clearTimeout(watchdog);
+        return;
+      }
+
+    // 吸顶/固定定位容器内的元素始终在视口内（或由容器控制显隐），
+    // 但 ScrollReveal 按文档坐标判断可见性，会误判这类元素为不可见，
+    // 导致带锚点/恢复滚动位置打开页面时组件一直不显示。
+    // 解决方式：以最近的吸顶/固定祖先作为该组元素的容器，
+    // 使可见性判断恒成立，入场动画保留且不再依赖主文档滚动。
+    const findPinnedContainer = (el) => {
+      let node = el;
+      while (node && node.nodeType === 1) {
+        const pos = window.getComputedStyle(node).position;
+        if (pos === 'sticky' || pos === 'fixed') return node;
+        node = node.parentElement;
+      }
+      return null;
+    };
+
+    // 最近的滚动容器（overflow-y: auto/scroll）
+    // 吸顶容器内可能存在内部滚动容器（如侧栏 .widgets），
+    // 若直接用吸顶容器做 reveal 容器，折叠区下方的元素永远不会进入视口，导致一直不显示。
+    const findScrollContainer = (el) => {
+      let node = el.parentElement;
+      while (node && node.nodeType === 1) {
+        const oy = window.getComputedStyle(node).overflowY;
+        if (oy === 'auto' || oy === 'scroll') return node;
+        node = node.parentElement;
+      }
+      return null;
+    };
+
+    const pinnedGroups = new Map(); // 容器 -> 元素列表
+    const targets = [];
+    els.forEach((el) => {
+      const pinned = findPinnedContainer(el);
+      if (pinned) {
+        // 优先使用最近的滚动容器，其次才用吸顶容器
+        const container = findScrollContainer(el) || pinned;
+        const group = pinnedGroups.get(container) || [];
+        group.push(el);
+        pinnedGroups.set(container, group);
+      } else {
+        targets.push(el);
+      }
+    });
+    if (pinnedGroups.size === 0 && targets.length === 0) {
+      clearTimeout(watchdog);
+      return;
+    }
+
+    const slideUp = {
+      distance: `8px`,
+      duration: `1000`,
+      interval: `100`,
+      scale: `1`,
+      opacity: 0,
+      easing: "ease-out"
+    };
+
+    utils.js(`https://gcore.jsdelivr.net/npm/scrollreveal@4.0/dist/scrollreveal.min.js`, { defer: true })
+      .then(() => {
+        if (fallbackApplied) return;
+        if (typeof ScrollReveal !== 'function') {
+          revealFallback();
+          return;
+        }
+        try {
+          const sr = ScrollReveal();
+          if (targets.length > 0) {
+            sr.reveal(targets, { ...slideUp });
+          }
+          pinnedGroups.forEach((group, container) => {
+            sr.reveal(group, { ...slideUp, container: container });
+          });
+          clearTimeout(watchdog);
+        } catch (err) {
+          console.error('[Plugin scrollreveal] 初始化失败:', err);
+          revealFallback();
+        }
+      })
+      .catch((err) => {
+        console.error('[Plugin scrollreveal] 加载失败:', err);
+        revealFallback();
+      });
+    }, 'scrollreveal');
+  })();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.23/dist/katex.min.css" integrity="sha384-//SZkxyB7axjCAopkAL1E1rve+ZSPKapD89Lo/lLhcsXR+zOYl5z6zJZEFXil+q0" crossorigin="anonymous">
+<script>
+  stellar.initPlugin(() => {
+    const codeElements = document.querySelectorAll('.code');
+    if (codeElements.length > 0) {
+      ctx.copycode = {
+        default_text: `Copy`,
+        success_text: `Copied`,
+        toast: `复制成功`,
+      };
+      utils.js('/js/plugins/copycode.js', { defer: true }).then(() => {
+        if (typeof createCopyButtons === 'function') {
+          createCopyButtons(codeElements);
+        }
+      });
+    }
+  }, 'copycode');
+</script>
+<script>
+  stellar.initPlugin(() => {
+    const els = Array.prototype.slice.call(document.querySelectorAll('[data-text-adaptive]'));
+    if (els.length === 0) return;
+    utils.js('/js/color.js').then(() => utils.js('/js/plugins/adaptive-text.js')).then(() => {
+      if (typeof applyAdaptiveText === 'function') {
+        applyAdaptiveText(els);
+      }
+    });
+  }, 'adaptive-text');
+</script>
+
+
+
+<!-- inject -->
+
+</div>
+</body></html>

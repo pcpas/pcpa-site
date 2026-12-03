@@ -1,0 +1,850 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.42.1" theme-name="Stellar" theme-version="1.42.1">
+  <link rel="canonical" href="https://pcpas.github.io/pcpa-site/blog/posts/tinyrenderer-2-3/">
+  
+  <meta name="generator" content="Hexo 7.3.0">
+  <meta http-equiv="x-dns-prefetch-control" content="on">
+  <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin=""><link rel="preconnect" href="https://unpkg.com" crossorigin=""><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin=""><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin=""><link rel="preconnect" href="https://cdn.bootcdn.net" crossorigin="">
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
+  <meta name="theme-color" content="#f9fafb">
+  <title>TinyRenderer 2&amp;3 - pcpa's world</title>
+
+  <meta name="description" content="TinyRendererWIki 2&amp;3">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TinyRenderer 2&amp;3">
+<meta property="og:url" content="https://pcpas.github.io/pcpa-site/blog/posts/tinyrenderer-2-3/">
+<meta property="og:site_name" content="pcpa's world">
+<meta property="og:description" content="TinyRendererWIki 2&amp;3">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://s3.bmp.ovh/imgs/2022/05/14/d4f5acfb711300b2.png">
+<meta property="article:published_time" content="2022-05-14T07:59:04.000Z">
+<meta property="article:modified_time" content="2026-12-03T06:20:17.643Z">
+<meta property="article:author" content="pcpa">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://s3.bmp.ovh/imgs/2022/05/14/d4f5acfb711300b2.png"><meta name="twitter:title" content="TinyRenderer 2&amp;3">
+  
+  
+  
+
+  <!-- feed -->
+  
+
+  <link rel="preload" href="/pcpa-site/css/main.css?v=1.42.1" as="style">
+  <link rel="stylesheet" href="/pcpa-site/css/main.css?v=1.42.1">
+
+
+  
+
+  
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"pcpa","sameAs":[],"image":"https://pcpas.github.io/pcpa-site/assets/avatar.png"},"dateCreated":"2022-05-14T15:59:04+08:00","dateModified":"2026-12-03T14:20:17+08:00","datePublished":"2022-05-14T15:59:04+08:00","description":"TinyRendererWIki 2&3","headline":"TinyRenderer 2&3","mainEntityOfPage":{"@type":"WebPage","@id":"https://pcpas.github.io/pcpa-site/blog/posts/tinyrenderer-2-3/"},"publisher":{"@type":"Organization","name":"pcpa","sameAs":[],"image":"https://pcpas.github.io/pcpa-site/assets/avatar.png","logo":{"@type":"ImageObject","url":"https://pcpas.github.io/pcpa-site/assets/avatar.png"}},"url":"https://pcpas.github.io/pcpa-site/blog/posts/tinyrenderer-2-3/","thumbnailUrl":"https://s3.bmp.ovh/imgs/2022/05/14/d4f5acfb711300b2.png","image":["https://s3.bmp.ovh/imgs/2022/05/14/d4f5acfb711300b2.png"]}</script>
+  <link rel="icon" type="image/svg+xml" href="/pcpa-site/assets/icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/pcpa-site/assets/favicon/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/pcpa-site/assets/favicon/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/pcpa-site/assets/favicon/apple-touch-icon.png"><link rel="shortcut icon" href="/pcpa-site/assets/favicon/favicon.ico"><meta name="theme-color" content="#f8f8f8"><link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/lxgw-wenkai-screen-webfont/1.7.0/style.min.css" media="all">
+
+  <!-- icons.yml 驱动的 CSS 装饰图标 -->
+  
+  
+  <style>:root {
+  --icon-h3-left: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2024%2024%22%3E%3C!--%20Icon%20from%20Solar%20by%20480%20Design%20-%20https%3A%2F%2Fcreativecommons.org%2Flicenses%2Fby%2F4.0%2F%20--%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M17.75%2019a.75.75%200%200%201-1.32.488l-6-7a.75.75%200%200%201%200-.976l6-7A.75.75%200%200%201%2017.75%205z%22%20opacity%3D%22.5%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20fill-rule%3D%22evenodd%22%20d%3D%22M13.488%2019.57a.75.75%200%200%200%20.081-1.058L7.988%2012l5.581-6.512a.75.75%200%201%200-1.138-.976l-6%207a.75.75%200%200%200%200%20.976l6%207a.75.75%200%200%200%201.057.082%22%20clip-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E");
+  --icon-h3-right: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2024%2024%22%3E%3C!--%20Icon%20from%20Solar%20by%20480%20Design%20-%20https%3A%2F%2Fcreativecommons.org%2Flicenses%2Fby%2F4.0%2F%20--%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M6.25%2019a.75.75%200%200%200%201.32.488l6-7a.75.75%200%200%200%200-.976l-6-7A.75.75%200%200%200%206.25%205z%22%20opacity%3D%22.5%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20fill-rule%3D%22evenodd%22%20d%3D%22M10.512%2019.57a.75.75%200%200%201-.081-1.058L16.012%2012l-5.581-6.512a.75.75%200%201%201%201.139-.976l6%207a.75.75%200%200%201%200%20.976l-6%207a.75.75%200%200%201-1.058.082%22%20clip-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E");
+  --icon-quote-left: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2024%2024%22%3E%3C!--%20Icon%20from%20BoxIcons%20Solid%20by%20Atisa%20-%20https%3A%2F%2Fcreativecommons.org%2Flicenses%2Fby%2F4.0%2F%20--%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M3.691%206.292C5.094%204.771%207.217%204%2010%204h1v2.819l-.804.161c-1.37.274-2.323.813-2.833%201.604A2.9%202.9%200%200%200%206.925%2010H10a1%201%200%200%201%201%201v7c0%201.103-.897%202-2%202H3a1%201%200%200%201-1-1v-5l.003-2.919c-.009-.111-.199-2.741%201.688-4.789M20%2020h-6a1%201%200%200%201-1-1v-5l.003-2.919c-.009-.111-.199-2.741%201.688-4.789C16.094%204.771%2018.217%204%2021%204h1v2.819l-.804.161c-1.37.274-2.323.813-2.833%201.604A2.9%202.9%200%200%200%2017.925%2010H21a1%201%200%200%201%201%201v7c0%201.103-.897%202-2%202%22%2F%3E%3C%2Fsvg%3E");
+  --icon-quote-right: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2024%2024%22%3E%3C!--%20Icon%20from%20BoxIcons%20Solid%20by%20Atisa%20-%20https%3A%2F%2Fcreativecommons.org%2Flicenses%2Fby%2F4.0%2F%20--%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M20.309%2017.708C22.196%2015.66%2022.006%2013.03%2022%2013V5a1%201%200%200%200-1-1h-6c-1.103%200-2%20.897-2%202v7a1%201%200%200%200%201%201h3.078a2.9%202.9%200%200%201-.429%201.396c-.508.801-1.465%201.348-2.846%201.624l-.803.16V20h1c2.783%200%204.906-.771%206.309-2.292m-11.007%200C11.19%2015.66%2010.999%2013.03%2010.993%2013V5a1%201%200%200%200-1-1h-6c-1.103%200-2%20.897-2%202v7a1%201%200%200%200%201%201h3.078a2.9%202.9%200%200%201-.429%201.396c-.508.801-1.465%201.348-2.846%201.624l-.803.16V20h1c2.783%200%204.906-.771%206.309-2.292%22%2F%3E%3C%2Fsvg%3E");
+}</style>
+  
+</head>
+<body><div id="l_cover"></div><div class="l_body content" id="start" layout="post" type="tech"><aside class="l_left leftbar-card"><div class="sidebg"></div><div class="leftbar-container">
+
+
+
+<header class="header"><div class="logo-wrap"><div class="icon"><img no-lazy="" class="icon" src="/pcpa-site/assets/blog-avatar.webp" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></div><a class="title" href="/pcpa-site/blog/"><div class="main">Pcpa’s Blog</div><div class="sub normal cap">Welcome</div><div class="sub hover cap" style="opacity:0"> 欢迎</div></a></div></header>
+
+
+<div class="search-wrapper" id="search-wrapper"><form class="search-form"><a class="search-button" onclick="document.getElementById(&quot;search-input&quot;).focus();"><svg t="1705074644177" viewBox="0 0 1025 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1560" width="200" height="200"><path d="M1008.839137 935.96571L792.364903 719.491476a56.783488 56.783488 0 0 0-80.152866 0 358.53545 358.53545 0 1 1 100.857314-335.166073 362.840335 362.840335 0 0 1-3.689902 170.145468 51.248635 51.248635 0 1 0 99.217358 26.444296 462.057693 462.057693 0 1 0-158.255785 242.303546l185.930047 185.725053a51.248635 51.248635 0 0 0 72.568068 0 51.248635 51.248635 0 0 0 0-72.978056z" p-id="1561"></path><path d="M616.479587 615.969233a50.428657 50.428657 0 0 0-61.498362-5.534852 174.655348 174.655348 0 0 1-177.525271 3.484907 49.403684 49.403684 0 0 0-58.833433 6.76482l-3.074918 2.869923a49.403684 49.403684 0 0 0 8.609771 78.10292 277.767601 277.767601 0 0 0 286.992355-5.739847 49.403684 49.403684 0 0 0 8.404776-76.667958z" p-id="1562"></path></svg></a><input type="text" class="search-input" id="search-input" placeholder="Search"></form><div id="search-result"></div><div class="search-no-result">No Results!</div></div>
+
+<div class="widgets">
+<svg class="grad-def" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="leftbar-active-icon-grad" x1="75%" y1="6.7%" x2="6.7%" y2="125%"><stop offset="20%" style="stop-color:var(--item-theme-light)"></stop><stop offset="60%" style="stop-color:var(--item-theme)"></stop></linearGradient></defs></svg>
+<div class="nav-area">
+
+<nav class="menu dis-select"><a class="nav-item themed" style="--item-grad:url(#menu-grad-post);--item-theme:#FA6400" title="Blog" href="/pcpa-site/blog/"><span>Blog</span>
+<svg class="grad-def" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="menu-grad-post" x1="75%" y1="6.7%" x2="6.7%" y2="125%"><stop offset="20%" style="stop-color:var(--item-theme-light)"></stop><stop offset="60%" style="stop-color:var(--item-theme)"></stop></linearGradient></defs></svg>
+</a><a class="nav-item active themed" style="--item-grad:url(#menu-grad-topic);--item-theme:#52C41A" title="Series" href="/pcpa-site/blog/series/"><span>Series</span><span class="active-dot"></span>
+<svg class="grad-def" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="menu-grad-topic" x1="75%" y1="6.7%" x2="6.7%" y2="125%"><stop offset="20%" style="stop-color:var(--item-theme-light)"></stop><stop offset="60%" style="stop-color:var(--item-theme)"></stop></linearGradient></defs></svg>
+</a><a class="nav-item themed" style="--item-grad:url(#menu-grad-archive);--item-theme:#F44336" title="Archive" href="/pcpa-site/blog/archive/"><span>Archive</span>
+<svg class="grad-def" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="menu-grad-archive" x1="75%" y1="6.7%" x2="6.7%" y2="125%"><stop offset="20%" style="stop-color:var(--item-theme-light)"></stop><stop offset="60%" style="stop-color:var(--item-theme)"></stop></linearGradient></defs></svg>
+</a></nav>
+<div class="nav-secondary"><a class="nav-secondary-link" href="/pcpa-site/">Personal Site</a></div></div>
+<widget class="widget-wrapper related post-list"><div class="widget-header dis-select"><span class="name">Topic: TinyRenderer</span></div><div class="widget-body"><a class="item" href="/pcpa-site/blog/posts/tinyrenderer-0-1/"><span class="title">TinyRenderer 0&amp;1</span></a><a class="item active" href="/pcpa-site/blog/posts/tinyrenderer-2-3/"><span class="title">TinyRenderer 2&amp;3</span><span class="active-dot"></span></a><a class="item" href="/pcpa-site/blog/posts/tinyrenderer-4-5/"><span class="title">TinyRenderer 4&amp;5</span></a><a class="item" href="/pcpa-site/blog/posts/tinyrenderer-6-7/"><span class="title">TinyRenderer 6&amp;7</span></a><a class="item" href="/pcpa-site/blog/posts/tinyrenderer-8-9/"><span class="title">TinyRenderer 8&amp;9</span></a></div></widget>
+</div>
+
+</div></aside><div class="l_main" id="main">
+
+
+
+
+
+
+<div class="article-banner-wrap slide-up"><div class="article banner top">
+  <div class="content">
+    
+    <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/pcpa-site/">Home</a>
+<span class="sep"></span><a class="cap breadcrumb" href="/pcpa-site/blog/">Blog</a><span class="sep"></span><a class="cap breadcrumb" href="/pcpa-site/blog/series/">Series</a><span class="sep"></span><a class="cap breadcrumb" href="/pcpa-site/blog/series/tinyrenderer/">TinyRenderer</a>
+</div></div><div class="meta-row">
+<div class="flex-row" id="post-meta"><span class="text created">Posted on: <time datetime="2022-05-14T07:59:04.000Z">2022-05-14</time></span><span class="sep updated"></span><span class="text updated">Updated on: <time datetime="2026-12-03T06:20:17.643Z">2026-12-03</time></span></div>
+</div></div>
+    
+    <div class="bottom only-title">
+      
+      <div class="text-area">
+        <h1 class="text title"><span>TinyRenderer 2&amp;3</span></h1>
+        
+      </div>
+    </div>
+    
+  </div>
+  </div></div>
+<article class="md-text content slide-up"><h1 id="lesson-2-triangle-rasterization-and-back-face-culling"><a class="markdownIt-Anchor" href="#lesson-2-triangle-rasterization-and-back-face-culling"></a> Lesson 2: Triangle rasterization and back face culling</h1>
+<h2 id="1尝试画一个三角形old-school"><a class="markdownIt-Anchor" href="#1尝试画一个三角形old-school"></a> 1.尝试画一个三角形(old-school)</h2>
+<p>画一个三角形看似简单,但是又很难!</p>
+<p>先想想如何画一个三角形(不要忘了光栅化的前提:像素的概念)</p>
+<p>首先, 画一个三角形框吧!</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">triangle</span><span class="params">(Vec2i v0, Vec2i v1, Vec2i v2, TGAImage &amp;image, TGAColor color)</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">	<span class="built_in">line</span>(v<span class="number">0.</span>x, v<span class="number">0.</span>y, v<span class="number">1.</span>x, v<span class="number">1.</span>y, image, color);</span><br><span class="line">	<span class="built_in">line</span>(v<span class="number">1.</span>x, v<span class="number">1.</span>y, v<span class="number">2.</span>x, v<span class="number">2.</span>y, image, color);</span><br><span class="line">	<span class="built_in">line</span>(v<span class="number">0.</span>x, v<span class="number">0.</span>y, v<span class="number">2.</span>x, v<span class="number">2.</span>y, image, color);</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>很简单!</p>
+<p>在主函数里调用此方法:</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">(<span class="type">int</span> argc, <span class="type">char</span>** argv)</span> </span>{</span><br><span class="line">	TGAImage image = <span class="built_in">TGAImage</span>(width, height, TGAImage::RGB);</span><br><span class="line">	Vec2i t0[<span class="number">3</span>] = {<span class="built_in">Vec2i</span>(<span class="number">10</span>, <span class="number">70</span>),   <span class="built_in">Vec2i</span>(<span class="number">50</span>, <span class="number">160</span>),  <span class="built_in">Vec2i</span>(<span class="number">70</span>, <span class="number">80</span>)}; </span><br><span class="line">	Vec2i t1[<span class="number">3</span>] = {<span class="built_in">Vec2i</span>(<span class="number">180</span>, <span class="number">50</span>),  <span class="built_in">Vec2i</span>(<span class="number">150</span>, <span class="number">1</span>),   <span class="built_in">Vec2i</span>(<span class="number">70</span>, <span class="number">180</span>)}; </span><br><span class="line">	Vec2i t2[<span class="number">3</span>] = {<span class="built_in">Vec2i</span>(<span class="number">180</span>, <span class="number">150</span>), <span class="built_in">Vec2i</span>(<span class="number">120</span>, <span class="number">160</span>), <span class="built_in">Vec2i</span>(<span class="number">130</span>, <span class="number">180</span>)}; </span><br><span class="line">	<span class="built_in">triangle</span>(t0[<span class="number">0</span>], t0[<span class="number">1</span>], t0[<span class="number">2</span>], image, red); </span><br><span class="line">	<span class="built_in">triangle</span>(t1[<span class="number">0</span>], t1[<span class="number">1</span>], t1[<span class="number">2</span>], image, white); </span><br><span class="line">	<span class="built_in">triangle</span>(t2[<span class="number">0</span>], t2[<span class="number">1</span>], t2[<span class="number">2</span>], image, green);</span><br><span class="line">	image.<span class="built_in">flip_vertically</span>(); </span><br><span class="line">    image.<span class="built_in">write_tga_file</span>(<span class="string">"output.tga"</span>);</span><br><span class="line">	<span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>我们得到想要的图形:</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://s3.bmp.ovh/imgs/2022/05/14/d4f5acfb711300b2.png" alt=""></p>
+<p>接着,想办法填充吧!</p>
+<p>提醒:将三角形水平分割.</p>
+<div class="tag-plugin blockquote" indent="undefined"><p>无论是原作者还是笔者, 都强烈建议您在接着往下看之前先自己尝试实现此功能! 自己实在写不出来或者写出来了再往下看!</p></div>
+<p>贴一份我自己的代码吧(比较稚嫩)</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br></pre></td><td class="code"><pre><span class="line">/</span><br><span class="line">/<span class="function">draw a triangle use line the function</span></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">triangle</span><span class="params">(Vec2i v0, Vec2i v1, Vec2i v2, TGAImage &amp;image, TGAColor color)</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">	<span class="comment">//排序</span></span><br><span class="line">    <span class="keyword">if</span>(v<span class="number">0.</span>y&gt;v<span class="number">1.</span>y) </span><br><span class="line">    {</span><br><span class="line">        Vec2i temp = v0;</span><br><span class="line">        v0 = v1;</span><br><span class="line">        v1 = temp;</span><br><span class="line">    }</span><br><span class="line">    <span class="keyword">if</span>(v<span class="number">1.</span>y&gt;v<span class="number">2.</span>y)</span><br><span class="line">    {</span><br><span class="line">        Vec2i temp = v1;</span><br><span class="line">        v1 = v2;</span><br><span class="line">        v2= temp;</span><br><span class="line">    }</span><br><span class="line">    <span class="keyword">if</span>(v<span class="number">0.</span>y&gt;v<span class="number">1.</span>y)</span><br><span class="line">    {</span><br><span class="line">        Vec2i temp = v0;</span><br><span class="line">        v0 = v1;</span><br><span class="line">        v1 = temp;</span><br><span class="line">    }</span><br><span class="line">    <span class="type">float</span> x3 = (<span class="type">float</span>)v<span class="number">0.</span>y + (<span class="type">float</span>)(v<span class="number">1.</span>y - v<span class="number">0.</span>y) * (v<span class="number">2.</span>x - v<span class="number">0.</span>x) / (v<span class="number">2.</span>y - v<span class="number">0.</span>y);</span><br><span class="line">    <span class="type">float</span> dx1 = (<span class="type">float</span>)(v<span class="number">2.</span>x - v<span class="number">0.</span>x) / (v<span class="number">2.</span>y - v<span class="number">0.</span>y);</span><br><span class="line">    <span class="type">float</span> dx2 = (<span class="type">float</span>)(v<span class="number">1.</span>x - v<span class="number">0.</span>x) / (v<span class="number">1.</span>y - v<span class="number">0.</span>y);</span><br><span class="line">    <span class="comment">//printf("dx1:%f dx2:%f\n", dx1, dx2);</span></span><br><span class="line">    <span class="keyword">if</span> (dx1 &gt; dx2)</span><br><span class="line">        std::<span class="built_in">swap</span>(dx1, dx2);</span><br><span class="line">    <span class="type">float</span> xleft = (<span class="type">float</span>)v<span class="number">0.</span>x, xright = (<span class="type">float</span>)v<span class="number">0.</span>x;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> y = v<span class="number">0.</span>y; y &lt; v<span class="number">1.</span>y; y++)</span><br><span class="line">    {</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> x = std::<span class="built_in">ceil</span>(xleft); x &lt;= std::<span class="built_in">floor</span>(xright); x++)</span><br><span class="line">        {</span><br><span class="line">            image.<span class="built_in">set</span>(x, y, color);</span><br><span class="line">        }</span><br><span class="line">        xleft += dx1;</span><br><span class="line">        xright += dx2;</span><br><span class="line">    }</span><br><span class="line">    dx1 = (<span class="type">float</span>)(v<span class="number">2.</span>x - v<span class="number">0.</span>x) / (v<span class="number">2.</span>y - v<span class="number">0.</span>y);</span><br><span class="line">    dx2 = (<span class="type">float</span>)(v<span class="number">2.</span>x - v<span class="number">1.</span>x) / (v<span class="number">2.</span>y - v<span class="number">1.</span>y);</span><br><span class="line">    <span class="keyword">if</span> (dx1 &gt; dx2)</span><br><span class="line">        std::<span class="built_in">swap</span>(dx1, dx2);</span><br><span class="line">    xleft = (<span class="type">float</span>)v<span class="number">2.</span>x, xright = (<span class="type">float</span>)v<span class="number">2.</span>x;</span><br><span class="line">    <span class="comment">//printf("dx1:%f dx2:%f\n", dx1, dx2);</span></span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> y = v<span class="number">2.</span>y; y &gt;= v<span class="number">1.</span>y; y--)</span><br><span class="line">    {</span><br><span class="line">         <span class="comment">//printf("%f %f\n", xleft, xright);</span></span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> x = std::<span class="built_in">ceil</span>(xleft); x &lt;= std::<span class="built_in">floor</span>(xright); x++)</span><br><span class="line">        {</span><br><span class="line">            image.<span class="built_in">set</span>(x, y, color);</span><br><span class="line">        }</span><br><span class="line">        xleft -= dx2;</span><br><span class="line">        xright -= dx1;</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>再贴一份大神的研读一下,我自己写了一些注释</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">triangle</span><span class="params">(Vec2i t0, Vec2i t1, Vec2i t2, TGAImage &amp;image, TGAColor color)</span> </span>{ </span><br><span class="line">    <span class="keyword">if</span> (t<span class="number">0.</span>y==t<span class="number">1.</span>y &amp;&amp; t<span class="number">0.</span>y==t<span class="number">2.</span>y) <span class="keyword">return</span>; <span class="comment">// I dont care about degenerate triangles </span></span><br><span class="line">    <span class="comment">// sort the vertices, t0, t1, t2 lower−to−upper (bubblesort yay!) </span></span><br><span class="line">    <span class="comment">// 排序! 写的比我简洁很多! 我都不知道原来vec2i也可以swap</span></span><br><span class="line">    <span class="keyword">if</span> (t<span class="number">0.</span>y&gt;t<span class="number">1.</span>y) std::<span class="built_in">swap</span>(t0, t1); </span><br><span class="line">    <span class="keyword">if</span> (t<span class="number">0.</span>y&gt;t<span class="number">2.</span>y) std::<span class="built_in">swap</span>(t0, t2); </span><br><span class="line">    <span class="keyword">if</span> (t<span class="number">1.</span>y&gt;t<span class="number">2.</span>y) std::<span class="built_in">swap</span>(t1, t2); </span><br><span class="line">    <span class="type">int</span> total_height = t<span class="number">2.</span>y-t<span class="number">0.</span>y; </span><br><span class="line">    <span class="comment">//降低可读性换取代码的整洁和易修改, 可以的</span></span><br><span class="line">    <span class="comment">//大神的填充三角形的方法和我想的差不多,对于每个y找到x的左右边界  </span></span><br><span class="line">    <span class="comment">//大神没有考虑边界的问题是否取的问题, 效果也不错</span></span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>; i&lt;total_height; i++) { </span><br><span class="line">        <span class="type">bool</span> second_half = i&gt;t<span class="number">1.</span>y-t<span class="number">0.</span>y || t<span class="number">1.</span>y==t<span class="number">0.</span>y; </span><br><span class="line">        <span class="type">int</span> segment_height = second_half ? t<span class="number">2.</span>y-t<span class="number">1.</span>y : t<span class="number">1.</span>y-t<span class="number">0.</span>y; </span><br><span class="line">        <span class="type">float</span> alpha = (<span class="type">float</span>)i/total_height; </span><br><span class="line">        <span class="type">float</span> beta  = (<span class="type">float</span>)(i-(second_half ? t<span class="number">1.</span>y-t<span class="number">0.</span>y : <span class="number">0</span>))/segment_height; <span class="comment">// be careful: with above conditions no division by zero here </span></span><br><span class="line">        Vec2i A =               t0 + (t2-t0)*alpha; </span><br><span class="line">        Vec2i B = second_half ? t1 + (t2-t1)*beta : t0 + (t1-t0)*beta; </span><br><span class="line">        <span class="keyword">if</span> (A.x&gt;B.x) std::<span class="built_in">swap</span>(A, B); </span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> j=A.x; j&lt;=B.x; j++) { </span><br><span class="line">            image.<span class="built_in">set</span>(j, t<span class="number">0.</span>y+i, color); <span class="comment">// attention, due to int casts t0.y+i != A.y </span></span><br><span class="line">        } </span><br><span class="line">    } </span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<h2 id="2新潮一些的方法"><a class="markdownIt-Anchor" href="#2新潮一些的方法"></a> 2.新潮一些的方法</h2>
+<p>上面介绍的方法是一种非常传统和老旧的方法(当时是在单线程电脑上运行),其实随着电脑硬件的发展,目前即使是民用PC也支持超多线程的运算了.这样写代码,效率是低下的.不如我们来想想怎么写效率才高?</p>
+<p>至少对于笔者而言,我也不知道怎么才能针对多线程进行优化, 代码运行的底层原理知识笔者严重缺失,因此直接贴出来:</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">triangle</span>(vec2 points[<span class="number">3</span>]) { </span><br><span class="line">    vec2 bbox[<span class="number">2</span>] = <span class="built_in">find_bounding_box</span>(points); </span><br><span class="line">    <span class="keyword">for</span> (each pixel in the bounding box) { </span><br><span class="line">        <span class="keyword">if</span> (<span class="built_in">inside</span>(points, pixel)) { </span><br><span class="line">            <span class="built_in">put_pixel</span>(pixel); </span><br><span class="line">        } </span><br><span class="line">    } </span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>在笔者熟悉的算法竞赛和课程中,这样写的效率是非常低的.</p>
+<p>但是大神说这是一种针对多线程更优的写法,那笔者就先记住吧,等以后再来想为什么.</p>
+<p>其实这个伪代码对于上过games101的人来说应该在熟悉不过了.</p>
+<p>一起来看看这段伪代码:</p>
+<p>首先,我们找到三角形的包围盒(这是很简单的)</p>
+<p>然后,我们对于盒内每个点判断其是否在三角形内</p>
+<p>这是很复杂的.有很多方法,但是最主流的需要用到重心坐标的概念</p>
+<p>$P = \alpha A + \beta B + \gamma C $</p>
+<p>若P在三角形外,则必有坐标为负</p>
+<p>贴一下我自己的实现</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br></pre></td><td class="code"><pre><span class="line"><span class="function">Vec3f <span class="title">barycentric</span><span class="params">(Vec2i *pts, Vec2i P)</span> </span>{</span><br><span class="line">    Vec3f u1 = <span class="built_in">Vec3f</span>(pts[<span class="number">2</span>].x - pts[<span class="number">0</span>].x, pts[<span class="number">1</span>].x - pts[<span class="number">0</span>].x, pts[<span class="number">0</span>].x - P.x);</span><br><span class="line">    Vec3f u2 = <span class="built_in">Vec3f</span>(pts[<span class="number">2</span>].y - pts[<span class="number">0</span>].y, pts[<span class="number">1</span>].y - pts[<span class="number">0</span>].y, pts[<span class="number">0</span>].y - P.y);</span><br><span class="line">    Vec3f u = <span class="built_in">Vec3f</span>(u<span class="number">1.</span>y * u<span class="number">2.</span>z - u<span class="number">1.</span>z * u<span class="number">2.</span>y, u<span class="number">1.</span>z * u<span class="number">2.</span>x - u<span class="number">1.</span>x * u<span class="number">2.</span>z, u<span class="number">1.</span>x * u<span class="number">2.</span>y - u<span class="number">1.</span>y * u<span class="number">2.</span>x);</span><br><span class="line">    <span class="keyword">if</span> (std::<span class="built_in">abs</span>(u.z) &lt; <span class="number">1</span>)</span><br><span class="line">        <span class="keyword">return</span> <span class="built_in">Vec3f</span>(<span class="number">-1</span>, <span class="number">1</span>, <span class="number">1</span>);</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">Vec3f</span>(<span class="number">1.f</span>-(u.x+u.y)/u.z, u.y/u.z, u.x/u.z); </span><br><span class="line">} </span><br><span class="line"></span><br><span class="line"><span class="comment">//draw a triangle use a new way</span></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">new_triangle</span><span class="params">(Vec2i *pts, TGAImage &amp;image, TGAColor color)</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    Vec2i bboxmin = <span class="built_in">Vec2i</span>(image.<span class="built_in">get_width</span>() - <span class="number">1</span>, image.<span class="built_in">get_height</span>() - <span class="number">1</span>);</span><br><span class="line">    Vec2i bboxmax = <span class="built_in">Vec2i</span>(<span class="number">0</span>, <span class="number">0</span>);</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; <span class="number">3</span>; i++)</span><br><span class="line">    {</span><br><span class="line">        <span class="keyword">if</span>(pts[i].x&gt;bboxmax.x)</span><br><span class="line">            bboxmax.x = pts[i].x;</span><br><span class="line">        <span class="keyword">if</span>(pts[i].y&gt;bboxmax.y)</span><br><span class="line">            bboxmax.y = pts[i].y;</span><br><span class="line">        <span class="keyword">if</span>(pts[i].x&lt;bboxmin.x)</span><br><span class="line">            bboxmin.x = pts[i].x;</span><br><span class="line">        <span class="keyword">if</span>(pts[i].y&lt;bboxmin.y)</span><br><span class="line">            bboxmin.y = pts[i].y;</span><br><span class="line">    }</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> x = bboxmin.x; x &lt;= bboxmax.x; x++)</span><br><span class="line">    {</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> y = bboxmin.y; y &lt;= bboxmax.y; y++)</span><br><span class="line">        {</span><br><span class="line">            Vec3f coor = <span class="built_in">barycentric</span>(pts, <span class="built_in">Vec2i</span>(x, y));</span><br><span class="line">            <span class="comment">//printf("%f %f %f\n", coor.x, coor.y, coor.z);</span></span><br><span class="line">            <span class="keyword">if</span> (coor.x &gt;= <span class="number">0</span> &amp;&amp; coor.y &gt;= <span class="number">0</span> &amp;&amp; coor.z &gt;= <span class="number">0</span>)</span><br><span class="line">            {</span><br><span class="line">                <span class="comment">//puts("set");</span></span><br><span class="line">                image.<span class="built_in">set</span>(x, y, color);</span><br><span class="line">            }</span><br><span class="line">        }</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<h2 id="3试着用这种方法填充之前的模型"><a class="markdownIt-Anchor" href="#3试着用这种方法填充之前的模型"></a> 3.试着用这种方法填充之前的模型</h2>
+<p>还记得在bresenham的画线的章节里我们使用的模型吗?</p>
+<p>现在我们有能力为他上色啦!</p>
+<p>先用随机颜色上色,这样我们可以观察渲染是如何进行的,然后,再根据光照上色,这样我们就完成了一个简单的渲染器!</p>
+<p>先使用随机的颜色吧!</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//main函数</span></span><br><span class="line"><span class="keyword">if</span> (<span class="number">2</span>==argc) {</span><br><span class="line">        model = <span class="keyword">new</span> <span class="built_in">Model</span>(argv[<span class="number">1</span>]);</span><br><span class="line">    } <span class="keyword">else</span> {</span><br><span class="line">        model = <span class="keyword">new</span> <span class="built_in">Model</span>(<span class="string">"obj/african_head.obj"</span>);</span><br><span class="line">    }</span><br><span class="line">    <span class="function">TGAImage <span class="title">frame</span><span class="params">(width, height, TGAImage::RGB)</span></span>; </span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>; i&lt;model-&gt;<span class="built_in">nfaces</span>(); i++) </span><br><span class="line">    { </span><br><span class="line">        std::vector&lt;<span class="type">int</span>&gt; face = model-&gt;<span class="built_in">face</span>(i); </span><br><span class="line">        Vec2i screen_coords[<span class="number">3</span>]; </span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> j=<span class="number">0</span>; j&lt;<span class="number">3</span>; j++) { </span><br><span class="line">            Vec3f world_coords = model-&gt;<span class="built_in">vert</span>(face[j]); </span><br><span class="line">            screen_coords[j] = <span class="built_in">Vec2i</span>((world_coords.x<span class="number">+1.</span>)*width/<span class="number">2.</span>, (world_coords.y<span class="number">+1.</span>)*height/<span class="number">2.</span>); </span><br><span class="line">        }</span><br><span class="line">        Vec2i pts[<span class="number">3</span>] = {screen_coords[<span class="number">0</span>], screen_coords[<span class="number">1</span>], screen_coords[<span class="number">2</span>]};</span><br><span class="line">        <span class="built_in">new_triangle</span>(pts, frame, <span class="built_in">TGAColor</span>(<span class="built_in">rand</span>() % <span class="number">255</span>, <span class="built_in">rand</span>() % <span class="number">255</span>, <span class="built_in">rand</span>() % <span class="number">255</span>, <span class="number">255</span>));</span><br><span class="line">    }</span><br><span class="line">    frame.<span class="built_in">flip_vertically</span>(); <span class="comment">// to place the origin in the bottom left corner of the image </span></span><br><span class="line">    frame.<span class="built_in">write_tga_file</span>(<span class="string">"framebuffer.tga"</span>);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br></pre></td></tr></tbody></table></figure>
+<p>我们可以看到, model里面储存的是世界坐标, 是一群被压缩在[-1,1]^2的点. 为了使其铺满屏幕,我们需要进行一定的转化.</p>
+<p>那么, 如何结合光照呢? 在讨论布林冯等模型之前,我们不如先进行简单的线性建模</p>
+<p>先确立光线的方向 <code>Vec3f light_dir(0,0,-1)</code>,此处明显是平行光.</p>
+<p>那不妨直接将每个面的亮暗设置为 <code>n*light_dir</code>, n为一个面的单位法向量.</p>
+<p>下面为我的代码:</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="function">Vec3f <span class="title">light_dir</span><span class="params">(<span class="number">0</span>, <span class="number">0</span>, <span class="number">-1</span>)</span></span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; model-&gt;<span class="built_in">nfaces</span>(); i++)</span><br><span class="line">    { </span><br><span class="line">        std::vector&lt;<span class="type">int</span>&gt; face = model-&gt;<span class="built_in">face</span>(i); </span><br><span class="line">        Vec2i screen_coords[<span class="number">3</span>];</span><br><span class="line">        Vec3f world_coords[<span class="number">3</span>];</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> j = <span class="number">0</span>; j &lt; <span class="number">3</span>; j++)</span><br><span class="line">        {</span><br><span class="line">            world_coords[j] = model-&gt;<span class="built_in">vert</span>(face[j]); </span><br><span class="line">            screen_coords[j] = <span class="built_in">Vec2i</span>((world_coords[j].x<span class="number">+1.</span>)*width/<span class="number">2.</span>, (world_coords[j].y<span class="number">+1.</span>)*height/<span class="number">2.</span>);</span><br><span class="line">        }</span><br><span class="line">        Vec3f n = (world_coords[<span class="number">2</span>]-world_coords[<span class="number">0</span>])^(world_coords[<span class="number">1</span>]-world_coords[<span class="number">0</span>]);</span><br><span class="line">        n.<span class="built_in">normalize</span>();</span><br><span class="line">        <span class="type">float</span> intensity = n * light_dir;</span><br><span class="line">	Vec2i pts[<span class="number">3</span>] = {screen_coords[<span class="number">0</span>], screen_coords[<span class="number">1</span>], screen_coords[<span class="number">2</span>]};</span><br><span class="line">        <span class="built_in">new_triangle</span>(pts, frame, <span class="built_in">TGAColor</span>(intensity * <span class="number">255</span>, intensity * <span class="number">255</span>, intensity * <span class="number">255</span>, <span class="number">255</span>));</span><br><span class="line">    }</span><br><span class="line">    frame.<span class="built_in">flip_vertically</span>(); <span class="comment">// to place the origin in the bottom left corner of the image </span></span><br><span class="line">    frame.<span class="built_in">write_tga_file</span>(<span class="string">"framebuffer.tga"</span>);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br></pre></td></tr></tbody></table></figure>
+<h1 id="lesson-3-hidden-faces-removal-z-buffer"><a class="markdownIt-Anchor" href="#lesson-3-hidden-faces-removal-z-buffer"></a> Lesson 3: Hidden faces removal (z buffer)</h1>
+<h2 id="1zbuffer储存深度"><a class="markdownIt-Anchor" href="#1zbuffer储存深度"></a> 1.zBuffer储存深度</h2>
+<p>现在我们已经可以渲染一个面啦!很好!</p>
+<p>但是还有一个问题没解决----不同面的遮挡关系该如何处理?</p>
+<p>在原来代码中, 越晚渲染的面在越前面, 这固然有一定的道理, 但是这不是现实生活</p>
+<p>我们要理解光栅化其实是把三维空间里的模型二维化, 然后以一定的比例投影到屏幕上的过程, 那么, 任何一个点一定有他的深度----也就是z轴的大小.</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://s3.bmp.ovh/imgs/2022/05/14/6a05ca12f47aff17.png" alt=""></p>
+<p>看看这个图, 如果能成功渲染这个画面, 是不是有点三维的感觉了?</p>
+<p>使用Z-buffer数组来储存, 通过重心坐标来计算每点P的z值, 并更新z-buffer</p>
+<p>下面贴一下我的改良后的triangle代码:</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">new_triangle</span><span class="params">(Vec3f *pts, <span class="type">float</span> *zBuffer, TGAImage &amp;image, TGAColor color)</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    Vec2i bboxmin = <span class="built_in">Vec2i</span>(image.<span class="built_in">get_width</span>() - <span class="number">1</span>, image.<span class="built_in">get_height</span>() - <span class="number">1</span>);</span><br><span class="line">    Vec2i bboxmax = <span class="built_in">Vec2i</span>(<span class="number">0</span>, <span class="number">0</span>);</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; <span class="number">3</span>; i++)</span><br><span class="line">    {</span><br><span class="line">        <span class="keyword">if</span>(pts[i].x&gt;bboxmax.x)</span><br><span class="line">            bboxmax.x = pts[i].x;</span><br><span class="line">        <span class="keyword">if</span>(pts[i].y&gt;bboxmax.y)</span><br><span class="line">            bboxmax.y = pts[i].y;</span><br><span class="line">        <span class="keyword">if</span>(pts[i].x&lt;bboxmin.x)</span><br><span class="line">            bboxmin.x = pts[i].x;</span><br><span class="line">        <span class="keyword">if</span>(pts[i].y&lt;bboxmin.y)</span><br><span class="line">            bboxmin.y = pts[i].y;</span><br><span class="line">    }</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> x = bboxmin.x; x &lt;= bboxmax.x; x++)</span><br><span class="line">    {</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> y = bboxmin.y; y &lt;= bboxmax.y; y++)</span><br><span class="line">        {</span><br><span class="line">            Vec3f coor = <span class="built_in">barycentric</span>(pts, <span class="built_in">Vec2i</span>(x, y));</span><br><span class="line">            <span class="keyword">if</span> (coor.x &gt;= <span class="number">0</span> &amp;&amp; coor.y &gt;= <span class="number">0</span> &amp;&amp; coor.z &gt;= <span class="number">0</span>)</span><br><span class="line">            {</span><br><span class="line">                <span class="type">float</span> z = coor.x * pts[<span class="number">0</span>].z + coor.y * pts[<span class="number">1</span>].z + coor.z * pts[<span class="number">2</span>].z;</span><br><span class="line">                <span class="keyword">if</span> (zBuffer[x + y * width] &lt; z)</span><br><span class="line">                {</span><br><span class="line">                    zBuffer[x + y * width] = z;</span><br><span class="line">                    image.<span class="built_in">set</span>(x, y, color);</span><br><span class="line">                }</span><br><span class="line">            }</span><br><span class="line">        }</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>干脆把主函数也贴一下, 以免有人不知道该怎么获取深度</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">float</span> zBuffer[width * height];<span class="comment">//创建zbuffer数组</span></span><br><span class="line"><span class="built_in">memset</span>(zBuffer, <span class="number">-10</span>, <span class="built_in">sizeof</span>(zBuffer));<span class="comment">//初始化zbuffer数组</span></span><br><span class="line">	  <span class="comment">//此处需要注意,在obj文件中,点的深度均处于[-1,0],如果不进行初始化或者把z转换为负数,会显示错误</span></span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; model-&gt;<span class="built_in">nfaces</span>(); i++)</span><br><span class="line">{ </span><br><span class="line">    std::vector&lt;<span class="type">int</span>&gt; face = model-&gt;<span class="built_in">face</span>(i); </span><br><span class="line">    Vec3f screen_coords[<span class="number">3</span>];</span><br><span class="line">    Vec3f world_coords[<span class="number">3</span>];</span><br><span class="line">    TGAColor color;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> j = <span class="number">0</span>; j &lt; <span class="number">3</span>; j++)</span><br><span class="line">    {</span><br><span class="line">        world_coords[j] = model-&gt;<span class="built_in">vert</span>(face[j]);   </span><br><span class="line">        screen_coords[j] = <span class="built_in">Vec3f</span>((world_coords[j].x<span class="number">+1.</span>)*width/<span class="number">2.</span>, (world_coords[j].y<span class="number">+1.</span>)*height/<span class="number">2.</span>, world_coords[j].z);</span><br><span class="line">    }</span><br><span class="line">    Vec3f n = (world_coords[<span class="number">2</span>]-world_coords[<span class="number">0</span>])^(world_coords[<span class="number">1</span>]-world_coords[<span class="number">0</span>]);</span><br><span class="line">    n.<span class="built_in">normalize</span>();</span><br><span class="line">    <span class="type">float</span> intensity = n * light_dir;</span><br><span class="line"> Vec3f pts[<span class="number">3</span>] = {screen_coords[<span class="number">0</span>], screen_coords[<span class="number">1</span>], screen_coords[<span class="number">2</span>]};</span><br><span class="line">    <span class="keyword">if</span>(intensity&gt;<span class="number">0</span>)<span class="comment">//别忘了,很重要</span></span><br><span class="line">        <span class="built_in">new_triangle</span>(pts, zBuffer, frame, <span class="built_in">TGAColor</span>(intensity * <span class="number">255</span>, intensity * <span class="number">255</span>, intensity * <span class="number">255</span>, <span class="number">255</span>));</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<h2 id="2填充纹理吧"><a class="markdownIt-Anchor" href="#2填充纹理吧"></a> 2.填充纹理吧</h2>
+<p>此时, 一个模型大体的轮廓已经初步创建, 那么 ,我们还能做什么呢???</p>
+<p>没错! 填充纹理!!</p>
+<p>在obj文件中, 除了存放了模型本身的面和点, 也存放了每个点对应的纹理坐标. 通过这些映射关系, 我们对于每个特定的像素(x,y)都可以在纹理图上映射为(u,v)并获取该点的颜色为该像素上色.</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">vt  <span class="number">0.532</span> <span class="number">0.923</span> <span class="number">0.000</span> <span class="comment">//存放了第i个纹理图上的点</span></span><br><span class="line">f <span class="number">24</span>/<span class="number">1</span>/<span class="number">24</span> <span class="number">25</span>/<span class="number">2</span>/<span class="number">25</span> <span class="number">26</span>/<span class="number">3</span>/<span class="number">26</span> <span class="comment">//存放了某个面的对应信息</span></span><br><span class="line"><span class="comment">//格式："f 顶点索引/uv点索引/法线索引"</span></span><br></pre></td></tr></tbody></table></figure>
+<p>想要完成这个作业有两个难点,一是读取纹理信息, 二是对纹理插值</p>
+<p>其实我觉得老师对于这个地方的处理不算是很好, 因为没有告诉你应该怎么去做, 而是想让你凭空去创造obj的读取方法.(不排除这就是老师的本意!</p>
+<p>既然如此,那就硬着头皮上呗!</p>
+<p>理解obj文件的解析原理是关键, 如果能理解, 这个代码其实并不难, 就是普通的模拟题.</p>
+<p>obj文件里面还每个点的法线信息, 干脆也一起敲了</p>
+<p>下面分享一下我的model.h和model.cpp</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//model.h</span></span><br><span class="line"><span class="meta">#<span class="keyword">ifndef</span> __MODEL_H__</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> __MODEL_H__</span></span><br><span class="line"></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;vector&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">"geometry.h"</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">"tgaimage.h"</span></span></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Model</span> {</span><br><span class="line"><span class="keyword">private</span>:</span><br><span class="line">std::vector&lt;Vec3f&gt; verts_;</span><br><span class="line">	<span class="comment">//添加储存纹理坐标和法线的方法</span></span><br><span class="line">	std::vector&lt;Vec2f&gt; uvs_; </span><br><span class="line">	std::vector&lt;Vec3f&gt; nrms_;</span><br><span class="line">	std::vector&lt;<span class="type">int</span>&gt; faces_vet;</span><br><span class="line">	std::vector&lt;<span class="type">int</span>&gt; faces_uvs;</span><br><span class="line">	std::vector&lt;<span class="type">int</span>&gt; faces_nrm;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">load_texture</span><span class="params">(<span class="type">const</span> std::string *filename, TGAImage &amp;texture)</span></span>;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">	<span class="built_in">Model</span>(<span class="type">const</span> <span class="type">char</span> *filename);</span><br><span class="line">	~<span class="built_in">Model</span>();</span><br><span class="line">	<span class="function"><span class="type">int</span> <span class="title">nverts</span><span class="params">()</span></span>;</span><br><span class="line">	<span class="function"><span class="type">int</span> <span class="title">nfaces</span><span class="params">()</span></span>;</span><br><span class="line">	<span class="function"><span class="type">int</span> <span class="title">nuvs</span><span class="params">()</span></span>;</span><br><span class="line">	<span class="function"><span class="type">int</span> <span class="title">nnrms</span><span class="params">()</span></span>;</span><br><span class="line">	<span class="function">Vec3f <span class="title">vert</span><span class="params">(<span class="type">int</span> i)</span></span>;</span><br><span class="line">	<span class="function">Vec2f <span class="title">uvs</span><span class="params">(<span class="type">int</span> i)</span></span>;</span><br><span class="line">	<span class="function">Vec3f <span class="title">nrms</span><span class="params">(<span class="type">int</span> i)</span></span>;</span><br><span class="line">	<span class="function">Vec2f <span class="title">face_uvs</span><span class="params">(<span class="type">int</span> facei, <span class="type">int</span> idx)</span></span>;</span><br><span class="line">	<span class="function">Vec3f <span class="title">face_vet</span><span class="params">(<span class="type">int</span> facei, <span class="type">int</span> idx)</span></span>;</span><br><span class="line">	<span class="function">Vec3f <span class="title">face_nrm</span><span class="params">(<span class="type">int</span> facei, <span class="type">int</span> idx)</span></span>;</span><br><span class="line">};</span><br><span class="line"></span><br><span class="line"><span class="meta">#<span class="keyword">endif</span> <span class="comment">//__MODEL_H__</span></span></span><br><span class="line"></span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;string&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;fstream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;sstream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;vector&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">"model.h"</span></span></span><br><span class="line"></span><br><span class="line">Model::<span class="built_in">Model</span>(<span class="type">const</span> <span class="type">char</span> *filename){</span><br><span class="line">    std::ifstream in;</span><br><span class="line">    in.<span class="built_in">open</span> (filename, std::ifstream::in);</span><br><span class="line">    <span class="keyword">if</span> (in.<span class="built_in">fail</span>()) <span class="keyword">return</span>;</span><br><span class="line">    std::string line;</span><br><span class="line">    <span class="keyword">while</span> (!in.<span class="built_in">eof</span>()) {</span><br><span class="line">        std::<span class="built_in">getline</span>(in, line);</span><br><span class="line">        <span class="function">std::istringstream <span class="title">iss</span><span class="params">(line.c_str())</span></span>;</span><br><span class="line">        <span class="type">char</span> trash;</span><br><span class="line">        <span class="keyword">if</span> (!line.<span class="built_in">compare</span>(<span class="number">0</span>, <span class="number">2</span>, <span class="string">"v "</span>)) {</span><br><span class="line">            iss &gt;&gt; trash;</span><br><span class="line">            Vec3f v;</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;<span class="number">3</span>;i++) iss &gt;&gt; v.raw[i];</span><br><span class="line">            verts_.<span class="built_in">push_back</span>(v);</span><br><span class="line">        } <span class="keyword">else</span> <span class="keyword">if</span>(!line.<span class="built_in">compare</span>(<span class="number">0</span>, <span class="number">3</span>, <span class="string">"vt "</span>))</span><br><span class="line">        {</span><br><span class="line">            iss &gt;&gt; trash &gt;&gt; trash;</span><br><span class="line">            Vec2f uv;</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;<span class="number">2</span>;i++) iss &gt;&gt; uv.raw[i];</span><br><span class="line">            uvs_.<span class="built_in">push_back</span>({uv.x, <span class="number">1</span> - uv.y});<span class="comment">//非常需要注意! 纹理图是以左上为原点的,而模型文件里的储存是以左下为原点, 需要颠倒一下!</span></span><br><span class="line">        }</span><br><span class="line">        <span class="keyword">else</span> <span class="keyword">if</span> (!line.<span class="built_in">compare</span>(<span class="number">0</span>, <span class="number">3</span>, <span class="string">"vn "</span>))</span><br><span class="line">        {</span><br><span class="line">            iss &gt;&gt; trash &gt;&gt; trash;</span><br><span class="line">            Vec3f n;</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;<span class="number">3</span>;i++) iss &gt;&gt; n.raw[i];</span><br><span class="line">            nrms_.<span class="built_in">push_back</span>(n);</span><br><span class="line">        }</span><br><span class="line">        <span class="keyword">else</span> <span class="keyword">if</span> (!line.<span class="built_in">compare</span>(<span class="number">0</span>, <span class="number">2</span>, <span class="string">"f "</span>)) {</span><br><span class="line">            <span class="type">int</span> idx,tidx,nidx;</span><br><span class="line">            iss &gt;&gt; trash;</span><br><span class="line">            <span class="keyword">while</span> (iss &gt;&gt; idx &gt;&gt; trash &gt;&gt; tidx &gt;&gt; trash &gt;&gt; nidx) {</span><br><span class="line">                faces_nrm.<span class="built_in">push_back</span>(--nidx);</span><br><span class="line">                faces_uvs.<span class="built_in">push_back</span>(--tidx);</span><br><span class="line">                faces_vet.<span class="built_in">push_back</span>(--idx);</span><br><span class="line">            }</span><br><span class="line">        }</span><br><span class="line">    }</span><br><span class="line">    <span class="comment">//std::cerr &lt;&lt; "# v# " &lt;&lt; verts_.size() &lt;&lt; " f# "  &lt;&lt; faces_.size() &lt;&lt; std::endl;//报错信息,我不会先不管</span></span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">load_texture</span><span class="params">(<span class="type">const</span> std::string filename, TGAImage &amp;texture)</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    texture.<span class="built_in">read_tga_file</span>(filename.<span class="built_in">c_str</span>());</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line">Model::~<span class="built_in">Model</span>() {</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">Model::nverts</span><span class="params">()</span> </span>{</span><br><span class="line">    <span class="keyword">return</span> (<span class="type">int</span>)verts_.<span class="built_in">size</span>();</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">Model::nfaces</span><span class="params">()</span> </span>{</span><br><span class="line">    <span class="keyword">return</span> (<span class="type">int</span>)(faces_vet.<span class="built_in">size</span>() / <span class="number">3</span>);</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">Model::nuvs</span><span class="params">()</span> </span>{</span><br><span class="line">    <span class="keyword">return</span> (<span class="type">int</span>)uvs_.<span class="built_in">size</span>();</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">Model::nnrms</span><span class="params">()</span></span>{</span><br><span class="line">    <span class="keyword">return</span> (<span class="type">int</span>)nrms_.<span class="built_in">size</span>();</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function">Vec3f <span class="title">Model::vert</span><span class="params">(<span class="type">int</span> i)</span> </span>{</span><br><span class="line">    <span class="keyword">return</span> verts_[i];</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function">Vec2f <span class="title">Model::uvs</span><span class="params">(<span class="type">int</span> i)</span> </span>{</span><br><span class="line">    <span class="keyword">return</span> uvs_[i];</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function">Vec3f <span class="title">Model::nrms</span><span class="params">(<span class="type">int</span> i)</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="keyword">return</span> nrms_[i];</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function">Vec3f <span class="title">Model::face_vet</span><span class="params">(<span class="type">int</span> facei, <span class="type">int</span> idx)</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="keyword">return</span> verts_[faces_vet[facei * <span class="number">3</span> + idx]];</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function">Vec2f <span class="title">Model::face_uvs</span><span class="params">(<span class="type">int</span> facei, <span class="type">int</span> idx)</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="keyword">return</span> uvs_[faces_uvs[facei * <span class="number">3</span> + idx]];</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function">Vec3f <span class="title">Model::face_nrm</span><span class="params">(<span class="type">int</span> facei, <span class="type">int</span> idx)</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="keyword">return</span> nrms_[faces_nrm[facei * <span class="number">3</span> + idx]];</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>顺便也贴一下我结合texture之后的triangle函数吧! 主要是实现了对纹理坐标的插值.</p>
+<p>此处的插值方法是直接使用屏幕坐标中的重心坐标对颜色插值, 可能效果会比在纹理坐标中直接插值差一些, 但是因为没给映射函数, 我也不知道怎么在纹理中插值,.</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">new_triangle</span><span class="params">(Vec3f *pts, Vec2f *texture_pts, <span class="type">float</span> *zBuffer, TGAImage &amp;image,TGAImage&amp; texture, <span class="type">float</span> intensity)</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    Vec2i bboxmin = <span class="built_in">Vec2i</span>(image.<span class="built_in">get_width</span>() - <span class="number">1</span>, image.<span class="built_in">get_height</span>() - <span class="number">1</span>);</span><br><span class="line">    Vec2i bboxmax = <span class="built_in">Vec2i</span>(<span class="number">0</span>, <span class="number">0</span>);</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; <span class="number">3</span>; i++)</span><br><span class="line">    {</span><br><span class="line">        <span class="keyword">if</span>(pts[i].x&gt;bboxmax.x)</span><br><span class="line">            bboxmax.x = pts[i].x;</span><br><span class="line">        <span class="keyword">if</span>(pts[i].y&gt;bboxmax.y)</span><br><span class="line">            bboxmax.y = pts[i].y;</span><br><span class="line">        <span class="keyword">if</span>(pts[i].x&lt;bboxmin.x)</span><br><span class="line">            bboxmin.x = pts[i].x;</span><br><span class="line">        <span class="keyword">if</span>(pts[i].y&lt;bboxmin.y)</span><br><span class="line">            bboxmin.y = pts[i].y;</span><br><span class="line">    }</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> x = bboxmin.x; x &lt;= bboxmax.x; x++)</span><br><span class="line">    {</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> y = bboxmin.y; y &lt;= bboxmax.y; y++)</span><br><span class="line">        {</span><br><span class="line">            Vec3f coor = <span class="built_in">barycentric</span>(pts, <span class="built_in">Vec2i</span>(x, y));</span><br><span class="line">            <span class="keyword">if</span> (coor.x &gt;= <span class="number">0</span> &amp;&amp; coor.y &gt;= <span class="number">0</span> &amp;&amp; coor.z &gt;= <span class="number">0</span>)</span><br><span class="line">            {</span><br><span class="line">                <span class="type">float</span> tx = coor.x * texture_pts[<span class="number">0</span>].x + coor.y * texture_pts[<span class="number">1</span>].x + coor.z * texture_pts[<span class="number">2</span>].x;</span><br><span class="line">                <span class="type">float</span> ty = coor.x * texture_pts[<span class="number">0</span>].y + coor.y * texture_pts[<span class="number">1</span>].y + coor.z * texture_pts[<span class="number">2</span>].y;</span><br><span class="line">                <span class="type">float</span> z = (coor.x * pts[<span class="number">0</span>].z + coor.y * pts[<span class="number">1</span>].z + coor.z * pts[<span class="number">2</span>].z);</span><br><span class="line">                <span class="comment">//printf("tex_coor x %d y %d\n", (int)tx, (int)ty);</span></span><br><span class="line">                <span class="comment">//printf("color r %d g %d b %d\n", texture.get(tx, ty).r, texture.get(tx, ty).g, texture.get(tx, ty).b);</span></span><br><span class="line">                TGAColor color = texture.<span class="built_in">get</span>(tx, ty);</span><br><span class="line">                <span class="keyword">if</span> (zBuffer[x + y * width] &lt; z)</span><br><span class="line">                {</span><br><span class="line">                    zBuffer[x + y * width] = z;</span><br><span class="line">                    image.<span class="built_in">set</span>(x, y, <span class="built_in">TGAColor</span>(intensity * color.r, intensity * color.g, intensity * color.b, color.a));</span><br><span class="line">                    <span class="comment">// image.set(x, y, color);</span></span><br><span class="line">                }</span><br><span class="line">            }</span><br><span class="line">        }</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>最后附上我的图! 和老师的图效果稍微差一点,但不是很明显哈哈</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://s3.bmp.ovh/imgs/2022/05/14/400638c6ba10245b.png" alt=""></p>
+</article>
+<div class="article-footer slide-up">
+    <section id="license">
+      <div class="header"><span>License</span></div>
+      <div class="body"><p>本文采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">署名-非商业性使用-相同方式共享 4.0 国际</a> 许可协议，转载请注明出处。</p>
+</div>
+    </section>
+    
+
+
+    <section id="share">
+      <div class="header"><span>Share</span></div>
+      <div class="body">
+        <div class="link"><input class="copy-area" readonly="true" id="copy-link" value="https://pcpas.github.io/pcpa-site/blog/posts/tinyrenderer-2-3/"></div>
+        <div class="social-wrap dis-select"><a class="social share-item wechat" onclick="util.toggle(&quot;qrcode-wechat&quot;)"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/b32ef3da1162a.svg"></a><a class="social share-item link" onclick="util.copy(&quot;copy-link&quot;, &quot;Copied!&quot;)"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/8411ed322ced6.svg"></a></div>
+        
+        <div class="qrcode" id="qrcode-wechat" style="opacity:0;height:0">
+          <img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&amp;data=https%3A%2F%2Fpcpas.github.io%2Fpcpa-site%2Fblog%2Fposts%2Ftinyrenderer-2-3%2F">
+        </div>
+        
+      </div>
+    </section>
+    </div>
+
+<div class="related-wrap slide-up" id="read-next"><section class="body"><div class="item" id="prev"><div class="note">Newer</div><a href="/pcpa-site/blog/posts/learning-resources/">学习资源</a></div><div class="item" id="next"><div class="note">Older</div><a href="/pcpa-site/blog/posts/predicate-logic/">谓词逻辑命题</a></div></section></div>
+
+
+
+
+
+
+<footer class="page-footer slide-up footnote"><hr><div class="text"><p>本站由 <a href="/pcpa-site/">pcpa</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.42.1">Stellar 1.42.1</a> 主题创建。<br>
+本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+<div class="main-mask" onclick="sidebar.dismiss()"></div></div><aside class="l_right"><div class="widgets">
+
+
+
+<widget class="widget-wrapper slide-up toc" id="data-toc" collapse="false"><div class="widget-header dis-select"><span class="name">On This Page</span><a class="cap-action" onclick="sidebar.toggleTOC()"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg></a></div><div class="widget-body"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#lesson-2-triangle-rasterization-and-back-face-culling"><span class="toc-text"> Lesson 2: Triangle rasterization and back face culling</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1%E5%B0%9D%E8%AF%95%E7%94%BB%E4%B8%80%E4%B8%AA%E4%B8%89%E8%A7%92%E5%BD%A2old-school"><span class="toc-text"> 1.尝试画一个三角形(old-school)</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2%E6%96%B0%E6%BD%AE%E4%B8%80%E4%BA%9B%E7%9A%84%E6%96%B9%E6%B3%95"><span class="toc-text"> 2.新潮一些的方法</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3%E8%AF%95%E7%9D%80%E7%94%A8%E8%BF%99%E7%A7%8D%E6%96%B9%E6%B3%95%E5%A1%AB%E5%85%85%E4%B9%8B%E5%89%8D%E7%9A%84%E6%A8%A1%E5%9E%8B"><span class="toc-text"> 3.试着用这种方法填充之前的模型</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#lesson-3-hidden-faces-removal-z-buffer"><span class="toc-text"> Lesson 3: Hidden faces removal (z buffer)</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1zbuffer%E5%82%A8%E5%AD%98%E6%B7%B1%E5%BA%A6"><span class="toc-text"> 1.zBuffer储存深度</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2%E5%A1%AB%E5%85%85%E7%BA%B9%E7%90%86%E5%90%A7"><span class="toc-text"> 2.填充纹理吧</span></a></li></ol></li></ol></div><div class="widget-footer"><a class="top" onclick="util.scrollTop()"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" fill-rule="evenodd" d="M11.9426 1.25H12.0574C14.3658 1.24999 16.1748 1.24998 17.5863 1.43975C19.031 1.63399 20.1711 2.03933 21.0659 2.93414C21.9607 3.82895 22.366 4.96897 22.5603 6.41371C22.75 7.82519 22.75 9.63423 22.75 11.9426V12.0574C22.75 14.3658 22.75 16.1748 22.5603 17.5863C22.366 19.031 21.9607 20.1711 21.0659 21.0659C20.1711 21.9607 19.031 22.366 17.5863 22.5603C16.1748 22.75 14.3658 22.75 12.0574 22.75H11.9426C9.63423 22.75 7.82519 22.75 6.41371 22.5603C4.96897 22.366 3.82895 21.9607 2.93414 21.0659C2.03933 20.1711 1.63399 19.031 1.43975 17.5863C1.24998 16.1748 1.24999 14.3658 1.25 12.0574V11.9426C1.24999 9.63423 1.24998 7.82519 1.43975 6.41371C1.63399 4.96897 2.03933 3.82895 2.93414 2.93414C3.82895 2.03933 4.96897 1.63399 6.41371 1.43975C7.82519 1.24998 9.63423 1.24999 11.9426 1.25ZM6.61358 2.92637C5.33517 3.09825 4.56445 3.42514 3.9948 3.9948C3.42514 4.56445 3.09825 5.33517 2.92637 6.61358C2.75159 7.91356 2.75 9.62177 2.75 12C2.75 14.3782 2.75159 16.0864 2.92637 17.3864C3.09825 18.6648 3.42514 19.4355 3.9948 20.0052C4.56445 20.5749 5.33517 20.9018 6.61358 21.0736C7.91356 21.2484 9.62177 21.25 12 21.25C14.3782 21.25 16.0864 21.2484 17.3864 21.0736C18.6648 20.9018 19.4355 20.5749 20.0052 20.0052C20.5749 19.4355 20.9018 18.6648 21.0736 17.3864C21.2484 16.0864 21.25 14.3782 21.25 12C21.25 9.62177 21.2484 7.91356 21.0736 6.61358C20.9018 5.33517 20.5749 4.56445 20.0052 3.9948C19.4355 3.42514 18.6648 3.09825 17.3864 2.92637C16.0864 2.75159 14.3782 2.75 12 2.75C9.62177 2.75 7.91356 2.75159 6.61358 2.92637ZM12 9.56066L9.53033 12.0303C9.23744 12.3232 8.76256 12.3232 8.46967 12.0303C8.17678 11.7374 8.17678 11.2626 8.46967 10.9697L11.4697 7.96967C11.7626 7.67678 12.2374 7.67678 12.5303 7.96967L15.5303 10.9697C15.8232 11.2626 15.8232 11.7374 15.5303 12.0303C15.2374 12.3232 14.7626 12.3232 14.4697 12.0303L12 9.56066ZM12 13.5607L9.53033 16.0303C9.23744 16.3232 8.76256 16.3232 8.46967 16.0303C8.17678 15.7374 8.17678 15.2626 8.46967 14.9697L11.4697 11.9697C11.7626 11.6768 12.2374 11.6768 12.5303 11.9697L15.5303 14.9697C15.8232 15.2626 15.8232 15.7374 15.5303 16.0303C15.2374 16.3232 14.7626 16.3232 14.4697 16.0303L12 13.5607Z" clip-rule="evenodd"></path></svg><span>Scroll to Top</span></a></div></widget>
+</div></aside><div class="float-panel">
+  <button type="button" style="display:none" class="laptop-only rightbar-toggle mobile" onclick="sidebar.rightbar()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg>
+  </button>
+  <button type="button" style="display:none" class="mobile-only leftbar-toggle mobile" onclick="sidebar.leftbar()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 11c0-3.771 0-5.657 1.172-6.828C4.343 3 6.229 3 10 3h4c3.771 0 5.657 0 6.828 1.172C22 5.343 22 7.229 22 11v2c0 3.771 0 5.657-1.172 6.828C19.657 21 17.771 21 14 21h-4c-3.771 0-5.657 0-6.828-1.172C2 18.657 2 16.771 2 13z"></path><path id="sep" stroke-linecap="round" d="M5.5 10h6m-5 4h4m4.5 7V3"></path></g></svg>
+  </button>
+</div>
+</div><div class="scripts">
+
+
+<script type="text/javascript">
+  window.canonical = {"originalHost":"pcpas.github.io","officialHosts":["localhost"],"encoded":"cGNwYXMuZ2l0aHViLmlv"};
+  window.canonical["param"] = {"permalink":"https://pcpas.github.io/pcpa-site/blog/posts/tinyrenderer-2-3/","checklink":"/js/plugins/video.js"};
+  // Fix: Ensure page is at the correct top position on data load
+  if (history.scrollRestoration) {
+    history.scrollRestoration = 'auto';
+  }
+  (function() {
+    const scrollHandler = () => {
+      const wikiCover = document.querySelector('#l_cover .l_cover.wiki');
+      const startEl = document.getElementById('start');
+      // 存在有效锚点时，等待布局稳定后滚动到目标
+      // （浏览器原生锚点滚动发生在布局完成前，长文章的懒加载图片/异步组件会把目标顶偏）
+      const hash = window.location.hash;
+      if (hash.length > 1) {
+        let anchorId = hash.slice(1);
+        try {
+          anchorId = decodeURIComponent(anchorId);
+        } catch (e) {
+          // 片段含非法编码时按原样查找
+        }
+        const anchor = document.getElementById(anchorId);
+        if (anchor) {
+          // #start 锚点贴顶，不预留 offset；其余锚点与 TOC 点击滚动保持一致
+          const offset = anchorId === 'start' ? 0 : 32;
+          const targetY = () => anchor.getBoundingClientRect().top + window.scrollY - offset;
+          let timer = null;
+          let lastY = null;
+          let quiet = 0;
+          let attempts = 0;
+          // 记录最近一次资源加载完成时间，判断异步数据/图片是否仍在改变布局
+          let lastResourceTime = performance.now();
+          let observer = null;
+          try {
+            observer = new PerformanceObserver(function (list) {
+              lastResourceTime = performance.now();
+            });
+            observer.observe({ entryTypes: ['resource'] });
+          } catch (e) {}
+          // 统计进行中的 fetch/XHR 请求，异步组件（timeline 等）未完成前不判定布局稳定
+          let pendingRequests = 0;
+          const trackRequest = (fn) => {
+            pendingRequests++;
+            try {
+              const result = fn();
+              if (result && typeof result.finally === 'function') {
+                result.finally(function () {
+                  pendingRequests = Math.max(0, pendingRequests - 1);
+                });
+              } else {
+                pendingRequests = Math.max(0, pendingRequests - 1);
+              }
+              return result;
+            } catch (e) {
+              pendingRequests = Math.max(0, pendingRequests - 1);
+              throw e;
+            }
+          };
+          if (typeof window.fetch === 'function') {
+            const origFetch = window.fetch.bind(window);
+            window.fetch = function () {
+              const args = arguments;
+              return trackRequest(function () {
+                return origFetch.apply(window, args);
+              });
+            };
+          }
+          if (window.XMLHttpRequest) {
+            const origOpen = window.XMLHttpRequest.prototype.open;
+            const origSend = window.XMLHttpRequest.prototype.send;
+            window.XMLHttpRequest.prototype.open = function () {
+              this.__anchorTracked = true;
+              return origOpen.apply(this, arguments);
+            };
+            window.XMLHttpRequest.prototype.send = function () {
+              if (this.__anchorTracked) {
+                pendingRequests++;
+                const done = () => {
+                  if (this.__anchorTracked) {
+                    this.__anchorTracked = false;
+                    pendingRequests = Math.max(0, pendingRequests - 1);
+                  }
+                };
+                this.addEventListener('loadend', done);
+              }
+              return origSend.apply(this, arguments);
+            };
+          }
+          const cancel = () => {
+            if (timer !== null) {
+              clearInterval(timer);
+              timer = null;
+            }
+            if (observer !== null) {
+              try {
+                observer.disconnect();
+              } catch (e) {}
+            }
+          };
+          const adjust = () => {
+            const y = targetY();
+            const atTarget = Math.abs(window.scrollY - y) <= 2;
+            if (!atTarget || lastY === null || Math.abs(y - lastY) > 2) {
+              window.scrollTo({ top: y, behavior: 'instant' });
+              lastY = y;
+              quiet = 0;
+            } else {
+              quiet++;
+            }
+            attempts++;
+            const resourceQuiet = performance.now() - lastResourceTime > 3000;
+            // 位置连续 1.8 秒无变化、无进行中的请求且最近 3 秒无资源加载才视为稳定；最长等待 30 秒
+            if ((quiet >= 3 && pendingRequests === 0 && resourceQuiet) || attempts >= 50) {
+              cancel();
+            }
+          };
+          requestAnimationFrame(() => {
+            // 锚点链接打开时直接定位，不做动画；用户主动点击（如 TOC）仍走平滑滚动
+            window.scrollTo({ top: targetY(), behavior: 'instant' });
+            timer = setInterval(adjust, 600);
+          });
+          // 用户主动滚动时停止自动校正
+          window.addEventListener('wheel', cancel, { passive: true });
+          window.addEventListener('touchstart', cancel, { passive: true });
+          window.addEventListener('mousedown', cancel, { passive: true });
+          window.addEventListener('keydown', cancel, { passive: true });
+          return;
+        }
+      }
+      if (wikiCover && startEl) {
+        window.scrollTo(0, startEl.offsetTop);
+      } else {
+        window.scrollTo(0, 0);
+      }
+    };
+    if (document.readyState !== 'loading') scrollHandler();
+    else document.addEventListener('DOMContentLoaded', scrollHandler);
+  })();
+  const ctx = {
+    date_suffix: {
+      just: `Just`,
+      min: `minutes ago`,
+      hour: `hours ago`,
+      day: `days ago`,
+    },
+    root : `/pcpa-site/`,
+    tag_plugins: {
+      chat: Object.assign({"api":"https://siteinfo.listentothewind.cn/api/v1"}),
+    },
+    // 图标由构建期生成的 /js/stellar-icons.js 填充（defer，早于 DOMContentLoaded 就绪）
+    icons: {},
+    services: {"mdrender":{"js":"/js/services/mdrender.js"},"siteinfo":{"js":"/js/services/siteinfo.js","api":null},"ghinfo":{"js":"/js/services/ghinfo.js"},"rating":{"js":"/js/services/rating.js","api":"https://star-vote.xaox.cc/api/rating"},"vote":{"js":"/js/services/vote.js","api":"https://star-vote.xaox.cc/api/vote"},"sites":{"js":"/js/services/sites.js"},"friends":{"js":"/js/services/friends.js"},"friends_and_posts":{"js":"/js/services/friends_and_posts.js"},"timeline":{"js":"/js/services/timeline.js"},"fcircle":{"js":"/js/services/fcircle.js"},"weibo":{"js":"/js/services/weibo.js"},"memos":{"js":"/js/services/memos.js"},"voice":{"js":"/js/plugins/voice.js"},"video":{"js":"/js/plugins/video.js"},"download-file":{"js":"/js/plugins/download-file.js"},"twikoo":{"js":"/js/services/twikoo_latest_comment.js"},"waline":{"js":"/js/services/waline_latest_comment.js"},"artalk":{"js":"/js/services/artalk_latest_comment.js"},"giscus":{"js":"/js/services/giscus_latest_comment.js"},"contributors":{"edit_this_page":{"_posts/":null,"wiki/stellar/":"https://github.com/xaoxuu/hexo-theme-stellar-docs/blob/main/"},"js":"/js/services/contributors.js"},"rss":{"js":"/js/services/rss.js"}},
+  };
+
+  // required plugins (only load if needs)
+  if (`local_search`) {
+    ctx.search = {};
+    ctx.search.service = `local_search`;
+    if (ctx.search.service == 'local_search') {
+      let service_obj = Object.assign({}, `{"field":"all","path":"/search.json","content":true,"lazy_load":true,"cache_ttl":86400,"skip_search":null,"sort":"-date"}`);
+      ctx.search[ctx.search.service] = service_obj;
+    }
+  }
+  const def = {
+    avatar: `https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/3442075.svg`,
+    cover: `https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg`,
+    loading: `https://api.iconify.design/eos-icons:three-dots-loading.svg?color=%231cd0fd`,
+    data_cache: {"enable":true,"default_ttl":3600,"ttl":{"giscus":600,"waline":600,"artalk":600,"memos":600,"memos-user":86400,"sites":86400,"friends":86400,"friends_and_posts":86400,"siteinfo":86400},"max_entries":200},
+  };
+  const deps = {
+    marked: `https://gcore.jsdelivr.net/npm/marked@13.0/lib/marked.umd.min.js`,
+    lazyload: `https://gcore.jsdelivr.net/npm/vanilla-lazyload@19.1/dist/lazyload.min.js`
+  }
+
+  // 主题切换提示文案（供 /js/theme.js 使用）
+  window.__STELLAR_I18N__ = {
+    light: `Switched to Light Mode`,
+    dark: `Switched to Dark Mode`,
+    auto: `Switched to Auto Mode`,
+  };
+
+  // 搜索跳转高亮：URL 带 ?kw= 时按需加载，定位正文中的匹配词
+  (function () {
+    try {
+      if (!window.location.search) return;
+      if (!new URLSearchParams(window.location.search).has('kw')) return;
+      document.addEventListener('DOMContentLoaded', function () {
+        // utils 由 /js/utils.js 定义（同时暴露 window.utils）；
+        // 未就绪时由 bootstrap 队列兜底，此处按就绪状态判断
+        if (typeof utils === 'object' && typeof utils.js === 'function') {
+          utils.js('/js/search/highlight.js', { defer: true }).catch(function () {});
+        }
+      });
+    } catch (e) {}
+  })();
+</script>
+
+
+<script>
+  // 插件注册队列：utils.js 尚未就绪时先缓存注册请求，就绪后统一补跑，
+  // 保证解析期注册的插件不因加载时序丢失。
+  window.stellar = window.stellar || {};
+  window.stellar._pluginQueue = window.stellar._pluginQueue || [];
+  window.stellar.initPlugin = function (fn, name, options) {
+    if (typeof utils === 'object' && typeof utils.initPlugin === 'function') {
+      return utils.initPlugin(fn, name, options);
+    }
+    window.stellar._pluginQueue.push({ fn: fn, name: name, options: options || {} });
+  };
+  window.stellar._flushPlugins = function () {
+    var pending = window.stellar._pluginQueue.splice(0);
+    if (typeof utils !== 'object' || typeof utils.initPlugin !== 'function') return;
+    for (var i = 0; i < pending.length; i++) {
+      try {
+        utils.initPlugin(pending[i].fn, pending[i].name, pending[i].options);
+      } catch (e) {
+        console.error('[Stellar] 插件补注册失败:', e);
+      }
+    }
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    if (typeof utils === 'object') return;
+    // utils 未就绪时补载；加载成功后由 utils.js 内部补跑插件队列
+    var s = document.createElement('script');
+    // 用 setAttribute 赋值 src，避免被基于 `s.src = "..."` 的正则
+    // （图片懒加载 / 脚本延迟优化器）误改写
+    s.setAttribute('src', '/pcpa-site/js/utils.js?v=1.42.1');
+    s.async = false;
+    s.onerror = function () {
+      console.error('[Stellar] 无法加载 /js/utils.js，已启用内容兜底显示（sr-fallback）');
+      document.documentElement.classList.add('sr-fallback');
+    };
+    document.head.appendChild(s);
+  });
+</script>
+
+
+<!-- core: utils 必须同步加载（页尾内联插件片段在解析期即调用 utils.initPlugin） -->
+<script src="/pcpa-site/js/utils.js?v=1.42.1"></script>
+<script>
+  // 解析期检测 utils 是否已就绪；未就绪时同步补载，
+  // 保证「utils 先于页尾插件片段定义」的不变量。
+  if (typeof utils === 'undefined') {
+    document.write('<script src="/pcpa-site/js/utils.js?v=1.42.1"><\/script>');
+  }
+</script>
+<script defer="" src="/pcpa-site/js/stellar-icons.js?v=1.42.1"></script>
+<!-- 非首屏图标异步加载：占位符替换依赖构建期生成的 js/icons/{ns}.json -->
+<script defer="" src="/pcpa-site/js/icons.js?v=1.42.1" data-version="1.42.1"></script>
+<script src="/pcpa-site/js/main.js?v=1.42.1" defer=""></script>
+<script defer="" src="/pcpa-site/js/theme.js?v=1.42.1"></script>
+
+
+
+<script>
+  // 先声明配置与初始化监听，再异步加载库：
+  // 保证库执行时 lazyLoadOptions 已就绪，避免 async 脚本抢先执行导致自初始化失败
+  // https://www.npmjs.com/package/vanilla-lazyload
+  // Set the options globally
+  // to make LazyLoad self-initialize
+  window.lazyLoadOptions = {
+    elements_selector: ".lazy",
+    callback_loaded: (el) => {
+      el.classList.add('loaded');
+      // {% image %} 没有 .lazy-box 包裹，回退到父元素查找加载图标
+      const wrapper = el.closest('.lazy-box') || el.parentElement;
+      const icon = wrapper?.querySelector('.lazy-icon');
+      if (icon) icon.remove();
+    }
+  };
+  // 监听初始化事件，获取 LazyLoad 实例
+  window.addEventListener(
+    "LazyLoad::Initialized",
+    function (event) {
+      window.lazyLoadInstance = event.detail.instance;
+    },
+    false
+  );
+  document.addEventListener('DOMContentLoaded', function () {
+    window.lazyLoadInstance?.update();
+  });
+
+  // 兜底：动态插入的 .lazy 元素（如站点自定义脚本在 update() 之后追加的图片）
+  // 不会被 vanilla-lazyload 自动扫描，未注册的 img.lazy 会被 CSS opacity:0 永久隐藏。
+  // MutationObserver 检测到新增 .lazy 元素后自动调用 update() 重新注册。
+  if (window.MutationObserver) {
+    window.lazyMutationObserver = new MutationObserver((mutations) => {
+      if (window.lazyMutationObserver._pending) return;
+      const hasLazy = mutations.some((m) =>
+        Array.prototype.some.call(m.addedNodes, (node) =>
+          node.nodeType === 1 &&
+          (node.matches?.('.lazy') || !!node.querySelector?.('.lazy'))
+        )
+      );
+      if (!hasLazy) return;
+      window.lazyMutationObserver._pending = requestAnimationFrame(() => {
+        window.lazyMutationObserver._pending = null;
+        window.lazyLoadInstance?.update();
+      });
+    });
+    window.lazyMutationObserver.observe(document.documentElement, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+  window.wrapLazyloadImages = (container) => {
+    if (typeof container === 'string') {
+      container = document.querySelector(container);
+    }
+    if (!container) return;
+
+    const images = container.querySelectorAll('img');
+    images.forEach((img) => {
+      if (img.classList.contains('lazy')) return;
+
+      const src = img.getAttribute('src');
+      if (!src) return;
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'lazy-box';
+
+      const newImg = img.cloneNode();
+      newImg.removeAttribute('src');
+      newImg.setAttribute('data-src', src);
+      newImg.classList.add('lazy');
+
+      const icon = document.createElement('div');
+      icon.className = 'lazy-icon';
+      if (def.loading) {
+        icon.style.backgroundImage = `url("${def.loading}")`;
+      }
+
+      wrapper.appendChild(newImg);
+      wrapper.appendChild(icon);
+
+      img.replaceWith(wrapper);
+    });
+
+    // 通知 LazyLoad 更新
+    if (window.lazyLoadInstance?.update) {
+      window.lazyLoadInstance.update();
+    }
+  }
+</script>
+<script async="" src="https://gcore.jsdelivr.net/npm/vanilla-lazyload@19.1/dist/lazyload.min.js"></script>
+
+
+<!-- optional -->
+
+
+
+<script defer="" src="/pcpa-site/js/services.js?v=1.42.1"></script>
+<script>
+  // 防御：bootstrap 被第三方优化器改写/移除导致 window.stellar.initPlugin 缺失时，
+  // 在此补一个等价注册点：utils 就绪时直接委托，未就绪时入队，utils 加载后自动补跑。
+  if (typeof window.stellar === 'undefined' || typeof window.stellar.initPlugin !== 'function') {
+    window.stellar = window.stellar || {};
+    window.stellar._pluginQueue = window.stellar._pluginQueue || [];
+    window.stellar.initPlugin = function (fn, name, options) {
+      if (typeof utils === 'object' && typeof utils.initPlugin === 'function') {
+        return utils.initPlugin(fn, name, options);
+      }
+      window.stellar._pluginQueue.push({ fn: fn, name: name, options: options || {} });
+    };
+    window.stellar._flushPlugins = function () {
+      var pending = window.stellar._pluginQueue.splice(0);
+      if (typeof utils !== 'object' || typeof utils.initPlugin !== 'function') return;
+      for (var i = 0; i < pending.length; i++) {
+        try {
+          utils.initPlugin(pending[i].fn, pending[i].name, pending[i].options);
+        } catch (e) {
+          console.error('[Stellar] 插件补注册失败:', e);
+        }
+      }
+    };
+  }
+</script>
+
+<script>
+  window.addEventListener('DOMContentLoaded', (event) => {
+    ctx.search = Object.assign({}, ctx.search, {
+      path: `/search.json`,
+      local_search: {"field":"all","path":"/search.json","content":true,"lazy_load":true,"cache_ttl":86400,"skip_search":null,"sort":"-date"},
+    });
+    utils.js('/js/search/local-search.js', { defer: true });
+  });
+</script>
+<script>
+  window.FPConfig = {
+    delay: 0,
+    ignoreKeywords: [],
+    maxRPS: 5,
+    hoverDelay: 25
+  };
+</script>
+<script defer="" src="https://gcore.jsdelivr.net/npm/flying-pages@2/flying-pages.min.js"></script><script>
+  ctx.fancybox = {
+    mode: `auto`,
+    selector: `.timenode p>img`,
+    css: `https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css`,
+    js: `https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js`
+  };
+  // auto=按需：页面存在可弹窗图片才加载；global=全局：所有页面加载
+  const isGlobal = ctx.fancybox.mode === 'global';
+  // 评论区图片（artalk/twikoo/waline）显示较小，自动支持放大；
+  // 仅绑定各评论服务的评论内容区，编辑器、表情面板等非内容区图片不弹窗
+  var selector = '[data-fancybox]:not(.error), .with-fancybox .atk-content img:not([atk-emoticon]):not([class*="emo"]), .with-fancybox .tk-content img:not([atk-emoticon]):not([class*="emo"]), .with-fancybox .wl-content img:not([atk-emoticon]):not([class*="emo"])';
+  if (ctx.fancybox.selector) {
+    selector += `, ${ctx.fancybox.selector}`
+  }
+  var needFancybox = isGlobal;
+  if (!needFancybox) {
+    needFancybox = document.querySelectorAll(selector).length !== 0;
+    if (!needFancybox) {
+      // 图片型评论系统容器：评论区图片小图需要 fancybox
+      const withFancybox = document.getElementsByClassName('with-fancybox');
+      if (withFancybox != undefined && withFancybox.length > 0) {
+        needFancybox = true;
+      }
+    }
+    if (!needFancybox) {
+      // 动态数据服务：memos 渲染的图片需要 fancybox
+      const memos = document.getElementsByClassName('ds-memos');
+      if (memos != undefined && memos.length > 0) {
+        needFancybox = true;
+      }
+    }
+  }
+  if (needFancybox) {
+    utils.css(`/pcpa-site/css/plugins/fancybox.css?v=1.42.1`);
+    utils.css(ctx.fancybox.css);
+    utils.js(ctx.fancybox.js, { defer: true }).then(function () {
+      if (isGlobal) {
+        // 全局模式：正文所有非内联图片均可弹窗
+        selector += ', .md-text img:not(.inline):not([atk-emoticon])';
+      }
+      Fancybox.bind(selector, {
+        hideScrollbar: false,
+        Thumbs: {
+          autoStart: false,
+        },
+        caption: (fancybox, slide) => {
+          return slide.triggerEl.alt || slide.triggerEl.dataset.caption || null
+        }
+      });
+    })
+  }
+</script>
+<script>
+  stellar.initPlugin(() => {
+    const swiper_api = document.getElementById('swiper-api');
+    if (swiper_api != undefined) {
+      utils.css(`/pcpa-site/css/plugins/swiper.css?v=1.42.1`);
+      utils.css(`https://unpkg.com/swiper@10.3/swiper-bundle.min.css`);
+      utils.js(`https://unpkg.com/swiper@10.3/swiper-bundle.min.js`, { defer: true }).then(function () {
+        const effect = swiper_api.getAttribute('effect') || '';
+        var swiper = new Swiper('.swiper#swiper-api', {
+          slidesPerView: 'auto',
+          spaceBetween: 8,
+          centeredSlides: true,
+          effect: effect,
+          rewind: true,
+          pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+          },
+          navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+          },
+        });
+      })
+    }
+  }, 'swiper');
+</script>
+<script>
+  (function () {
+    // 兜底看门狗独立于插件初始化：3 秒内未完成 reveal 时强制显示 .slide-up 内容
+    let fallbackApplied = false;
+    const revealFallback = () => {
+      if (fallbackApplied) return;
+      fallbackApplied = true;
+      document.documentElement.classList.add('sr-fallback');
+    };
+    const watchdog = setTimeout(() => revealFallback(), 3000);
+
+    stellar.initPlugin(() => {
+      const els = Array.prototype.slice.call(document.querySelectorAll('.slide-up'));
+      if (els.length === 0) {
+        clearTimeout(watchdog);
+        return;
+      }
+
+    // 吸顶/固定定位容器内的元素始终在视口内（或由容器控制显隐），
+    // 但 ScrollReveal 按文档坐标判断可见性，会误判这类元素为不可见，
+    // 导致带锚点/恢复滚动位置打开页面时组件一直不显示。
+    // 解决方式：以最近的吸顶/固定祖先作为该组元素的容器，
+    // 使可见性判断恒成立，入场动画保留且不再依赖主文档滚动。
+    const findPinnedContainer = (el) => {
+      let node = el;
+      while (node && node.nodeType === 1) {
+        const pos = window.getComputedStyle(node).position;
+        if (pos === 'sticky' || pos === 'fixed') return node;
+        node = node.parentElement;
+      }
+      return null;
+    };
+
+    // 最近的滚动容器（overflow-y: auto/scroll）
+    // 吸顶容器内可能存在内部滚动容器（如侧栏 .widgets），
+    // 若直接用吸顶容器做 reveal 容器，折叠区下方的元素永远不会进入视口，导致一直不显示。
+    const findScrollContainer = (el) => {
+      let node = el.parentElement;
+      while (node && node.nodeType === 1) {
+        const oy = window.getComputedStyle(node).overflowY;
+        if (oy === 'auto' || oy === 'scroll') return node;
+        node = node.parentElement;
+      }
+      return null;
+    };
+
+    const pinnedGroups = new Map(); // 容器 -> 元素列表
+    const targets = [];
+    els.forEach((el) => {
+      const pinned = findPinnedContainer(el);
+      if (pinned) {
+        // 优先使用最近的滚动容器，其次才用吸顶容器
+        const container = findScrollContainer(el) || pinned;
+        const group = pinnedGroups.get(container) || [];
+        group.push(el);
+        pinnedGroups.set(container, group);
+      } else {
+        targets.push(el);
+      }
+    });
+    if (pinnedGroups.size === 0 && targets.length === 0) {
+      clearTimeout(watchdog);
+      return;
+    }
+
+    const slideUp = {
+      distance: `8px`,
+      duration: `1000`,
+      interval: `100`,
+      scale: `1`,
+      opacity: 0,
+      easing: "ease-out"
+    };
+
+    utils.js(`https://gcore.jsdelivr.net/npm/scrollreveal@4.0/dist/scrollreveal.min.js`, { defer: true })
+      .then(() => {
+        if (fallbackApplied) return;
+        if (typeof ScrollReveal !== 'function') {
+          revealFallback();
+          return;
+        }
+        try {
+          const sr = ScrollReveal();
+          if (targets.length > 0) {
+            sr.reveal(targets, { ...slideUp });
+          }
+          pinnedGroups.forEach((group, container) => {
+            sr.reveal(group, { ...slideUp, container: container });
+          });
+          clearTimeout(watchdog);
+        } catch (err) {
+          console.error('[Plugin scrollreveal] 初始化失败:', err);
+          revealFallback();
+        }
+      })
+      .catch((err) => {
+        console.error('[Plugin scrollreveal] 加载失败:', err);
+        revealFallback();
+      });
+    }, 'scrollreveal');
+  })();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.23/dist/katex.min.css" integrity="sha384-//SZkxyB7axjCAopkAL1E1rve+ZSPKapD89Lo/lLhcsXR+zOYl5z6zJZEFXil+q0" crossorigin="anonymous">
+<script>
+  stellar.initPlugin(() => {
+    const codeElements = document.querySelectorAll('.code');
+    if (codeElements.length > 0) {
+      ctx.copycode = {
+        default_text: `Copy`,
+        success_text: `Copied`,
+        toast: `复制成功`,
+      };
+      utils.js('/js/plugins/copycode.js', { defer: true }).then(() => {
+        if (typeof createCopyButtons === 'function') {
+          createCopyButtons(codeElements);
+        }
+      });
+    }
+  }, 'copycode');
+</script>
+<script>
+  stellar.initPlugin(() => {
+    const els = Array.prototype.slice.call(document.querySelectorAll('[data-text-adaptive]'));
+    if (els.length === 0) return;
+    utils.js('/js/color.js').then(() => utils.js('/js/plugins/adaptive-text.js')).then(() => {
+      if (typeof applyAdaptiveText === 'function') {
+        applyAdaptiveText(els);
+      }
+    });
+  }, 'adaptive-text');
+</script>
+
+
+
+<!-- inject -->
+
+</div>
+</body></html>
